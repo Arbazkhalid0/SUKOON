@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'home_artwork.dart';
@@ -12,13 +11,14 @@ class HomeScreen extends StatelessWidget {
 
   static const Color purple = Color(0xFF7E3BED);
   static const Color lime = Color(0xFFC6FF34);
-  static const Color ink = Color(0xFF080711);
+  static const Color ink = Color(0xFF0A0712);
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: const Color(0xFFF8F6FC),
+      color: const Color(0xFFF7F4FB),
       child: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
         child: Column(
           children: [
             _header(),
@@ -28,15 +28,8 @@ class HomeScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _prayerCard(context),
-                  const SizedBox(height: 20),
-                  const Text(
-                    'Explore SUKOON',
-                    style: TextStyle(
-                      color: ink,
-                      fontSize: 19,
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
+                  const SizedBox(height: 23),
+                  _sectionHeading('Explore SUKOON', 'VIEW ALL  →'),
                   const SizedBox(height: 12),
                   Row(
                     children: [
@@ -45,8 +38,9 @@ class HomeScreen extends StatelessWidget {
                           'Namaz Tracker',
                           'Stay connected',
                           Icons.mosque_rounded,
-                          const Color(0xFF8A45E5),
+                          const Color(0xFF6826B9),
                           () => _open(context, const PrayerScreen()),
+                          0,
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -54,9 +48,10 @@ class HomeScreen extends StatelessWidget {
                         child: _feature(
                           'Tasbeeh',
                           'Remember Allah',
-                          Icons.radio_button_checked_rounded,
-                          const Color(0xFF4B218B),
+                          Icons.auto_awesome_rounded,
+                          const Color(0xFF37145F),
                           () => _open(context, const TasbeehScreen()),
+                          1,
                         ),
                       ),
                     ],
@@ -68,9 +63,10 @@ class HomeScreen extends StatelessWidget {
                         child: _feature(
                           'Azkar',
                           'Daily remembrance',
-                          Icons.auto_stories_rounded,
-                          const Color(0xFF6532B2),
+                          Icons.menu_book_rounded,
+                          const Color(0xFF54218D),
                           () => _open(context, const AzkarScreen()),
+                          2,
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -79,41 +75,22 @@ class HomeScreen extends StatelessWidget {
                           'Islamic Calendar',
                           'Important dates',
                           Icons.calendar_month_rounded,
-                          const Color(0xFF32165D),
+                          const Color(0xFF291044),
                           () => _open(context, const CalendarScreen()),
+                          3,
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 22),
-                  Row(
-                    children: [
-                      const Text(
-                        'Your Progress',
-                        style: TextStyle(
-                          color: ink,
-                          fontSize: 19,
-                          fontWeight: FontWeight.w900,
-                        ),
-                      ),
-                      const Spacer(),
-                      Text(
-                        'VIEW ALL  →',
-                        style: TextStyle(
-                          color: purple,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w900,
-                        ),
-                      ),
-                    ],
-                  ),
+                  _sectionHeading('Your Progress', 'VIEW ALL  →'),
                   const SizedBox(height: 12),
                   _progressCard(),
                 ],
               ),
             ),
             const SizedBox(
-              height: 115,
+              height: 112,
               width: double.infinity,
               child: HomeBottomWaves(),
             ),
@@ -125,38 +102,23 @@ class HomeScreen extends StatelessWidget {
 
   Widget _header() {
     return SizedBox(
-      height: 305,
+      height: 352,
       child: Stack(
+        clipBehavior: Clip.none,
         children: [
-          const Positioned.fill(
-            child: HomeNightArtwork(),
+          const Positioned.fill(child: HomeNightArtwork()),
+          Positioned(
+            top: 7,
+            left: 11,
+            child: _headerButton(Icons.menu_rounded),
           ),
           Positioned(
-            top: 8,
-            left: 12,
-            child: IconButton(
-              onPressed: () {},
-              icon: const Icon(
-                Icons.menu_rounded,
-                color: Colors.white,
-                size: 25,
-              ),
-            ),
-          ),
-          Positioned(
-            top: 8,
-            right: 12,
-            child: IconButton(
-              onPressed: () {},
-              icon: const Icon(
-                Icons.notifications_none_rounded,
-                color: Colors.white,
-                size: 26,
-              ),
-            ),
+            top: 7,
+            right: 11,
+            child: _headerButton(Icons.notifications_none_rounded),
           ),
           const Positioned(
-            top: 65,
+            top: 77,
             left: 0,
             right: 0,
             child: Column(
@@ -165,24 +127,21 @@ class HomeScreen extends StatelessWidget {
                   'SUKOON',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 34,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 3,
+                    fontSize: 35,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 3.2,
                     shadows: [
-                      Shadow(
-                        color: Color(0xFF9B65FF),
-                        blurRadius: 18,
-                      ),
+                      Shadow(color: Color(0xFFB66BFF), blurRadius: 22),
                     ],
                   ),
                 ),
-                SizedBox(height: 5),
+                SizedBox(height: 7),
                 Text(
                   'Peace  •  Faith  •  Wellness',
                   style: TextStyle(
-                    color: Color(0xFFE4D8FA),
+                    color: Color(0xFFE9DDFB),
                     fontSize: 12,
-                    letterSpacing: 1.1,
+                    letterSpacing: 1.5,
                   ),
                 ),
               ],
@@ -192,277 +151,187 @@ class HomeScreen extends StatelessWidget {
             left: 18,
             right: 18,
             bottom: 0,
-            child: Container(
-              height: 78,
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(23),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(.25),
-                    blurRadius: 20,
-                    offset: const Offset(0, 7),
-                  ),
-                ],
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: 1),
+              duration: const Duration(milliseconds: 850),
+              curve: Curves.easeOutBack,
+              builder: (context, value, child) => Transform.translate(
+                offset: Offset(0, (1 - value) * 24),
+                child: Opacity(opacity: value.clamp(0.0, 1.0).toDouble(), child: child),
               ),
-              child: const Row(
-                children: [
-                  CircleAvatar(
-                    radius: 25,
-                    backgroundColor: Color(0xFFEDE5F8),
-                    child: Icon(
-                      Icons.person_rounded,
-                      color: Color(0xFF58318B),
-                      size: 31,
+              child: Container(
+                height: 78,
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFDFBFF),
+                  borderRadius: BorderRadius.circular(24),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(.30),
+                      blurRadius: 22,
+                      offset: const Offset(0, 7),
                     ),
-                  ),
-                  SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Assalam o Alaikum!',
-                          style: TextStyle(
-                            color: Color(0xFF191322),
-                            fontSize: 15,
-                            fontWeight: FontWeight.w900,
-                          ),
-                        ),
-                        SizedBox(height: 4),
-                        Text(
-                          'Welcome to SUKOON',
-                          style: TextStyle(
-                            color: Color(0xFF777080),
-                            fontSize: 12,
-                          ),
-                        ),
-                      ],
+                  ],
+                ),
+                child: const Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 25,
+                      backgroundColor: Color(0xFFEDE3FA),
+                      child: Icon(
+                        Icons.person_rounded,
+                        color: Color(0xFF59318C),
+                        size: 31,
+                      ),
                     ),
-                  ),
-                  Icon(
-                    Icons.arrow_forward_ios_rounded,
-                    color: Color(0xFF4A3B5D),
-                    size: 17,
-                  ),
-                ],
+                    SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Assalam o Alaikum!',
+                            style: TextStyle(
+                              color: Color(0xFF17121F),
+                              fontSize: 15,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                          SizedBox(height: 4),
+                          Text(
+                            'Welcome to SUKOON',
+                            style: TextStyle(
+                              color: Color(0xFF777080),
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(Icons.chevron_right_rounded,
+                        color: Color(0xFF453650), size: 27),
+                  ],
+                ),
               ),
             ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _headerButton(IconData icon) {
+    return Container(
+      width: 42,
+      height: 42,
+      decoration: BoxDecoration(
+        color: Colors.black.withOpacity(.15),
+        shape: BoxShape.circle,
+      ),
+      child: Icon(icon, color: Colors.white, size: 25),
     );
   }
 
   Widget _prayerCard(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      height: 155,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(25),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF9B55F3),
-            Color(0xFF7129CF),
-            Color(0xFF3C147B),
-          ],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: purple.withOpacity(.28),
-            blurRadius: 18,
-            offset: const Offset(0, 7),
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: .94, end: 1),
+      duration: const Duration(milliseconds: 750),
+      curve: Curves.easeOutCubic,
+      builder: (context, scale, child) =>
+          Transform.scale(scale: scale, child: child),
+      child: Container(
+        width: double.infinity,
+        height: 160,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(25),
+          gradient: const LinearGradient(
+            colors: [Color(0xFF963FF0), Color(0xFF6B22C5), Color(0xFF35105F)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
           ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(25),
-        child: Stack(
-          children: [
-            Positioned(
-              right: -20,
-              bottom: -32,
-              child: Icon(
-                Icons.mosque_rounded,
-                size: 190,
-                color: Colors.white.withOpacity(.12),
-              ),
-            ),
-            Positioned(
-              right: 30,
-              bottom: -10,
-              child: Icon(
-                Icons.mosque_rounded,
-                size: 120,
-                color: lime.withOpacity(.22),
-              ),
-            ),
-            Positioned(
-              top: -35,
-              right: 95,
-              child: Container(
-                width: 100,
-                height: 100,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.white.withOpacity(.07),
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 18, 14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    "TODAY'S PRAYER",
-                    style: TextStyle(
-                      color: Color(0xFFE8D8FF),
-                      fontSize: 11,
-                      letterSpacing: 1.5,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  const SizedBox(height: 5),
-                  const Text(
-                    'Fajr',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 30,
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                  const Text(
-                    '05:12 AM',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const Spacer(),
-                  GestureDetector(
-                    onTap: () => _open(context, const PrayerScreen()),
-                    child: const Text(
-                      'VIEW PRAYER DETAILS  →',
-                      style: TextStyle(
-                        color: lime,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: .7,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+          boxShadow: [
+            BoxShadow(
+              color: purple.withOpacity(.27),
+              blurRadius: 17,
+              offset: const Offset(0, 7),
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _feature(
-    String title,
-    String subtitle,
-    IconData icon,
-    Color tint,
-    VoidCallback onTap,
-  ) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(22),
-        child: Ink(
-          height: 125,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(22),
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                tint,
-                const Color(0xFF100B1C),
-              ],
-            ),
-            border: Border.all(
-              color: Colors.white.withOpacity(.13),
-              width: 1,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: tint.withOpacity(.20),
-                blurRadius: 13,
-                offset: const Offset(0, 5),
-              ),
-            ],
-          ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(25),
           child: Stack(
             children: [
               Positioned(
-                right: -18,
-                top: -22,
-                child: Icon(
-                  icon,
-                  size: 100,
-                  color: Colors.white.withOpacity(.07),
+                right: -3,
+                top: 0,
+                bottom: 0,
+                width: 190,
+                child: Opacity(
+                  opacity: .82,
+                  child: Image.asset(
+                    'assets/images/mosque_night.jpg',
+                    fit: BoxFit.cover,
+                    alignment: Alignment.bottomCenter,
+                  ),
                 ),
               ),
-              Positioned(
-                right: 12,
-                bottom: 10,
-                child: Icon(
-                  Icons.auto_awesome,
-                  size: 15,
-                  color: lime.withOpacity(.65),
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        const Color(0xFF7125C8).withOpacity(.98),
+                        const Color(0xFF7125C8).withOpacity(.80),
+                        Colors.transparent,
+                      ],
+                      stops: const [0, .48, 1],
+                    ),
+                  ),
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.all(13),
+                padding: const EdgeInsets.fromLTRB(19, 15, 16, 13),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Container(
-                      width: 45,
-                      height: 45,
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(.13),
-                        borderRadius: BorderRadius.circular(15),
-                        border: Border.all(
-                          color: Colors.white.withOpacity(.17),
-                        ),
-                      ),
-                      child: Icon(
-                        icon,
-                        color: lime,
-                        size: 27,
-                      ),
-                    ),
-                    const SizedBox(height: 9),
-                    Text(
-                      title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 14,
+                    const Text(
+                      "TODAY'S PRAYER",
+                      style: TextStyle(
+                        color: Color(0xFFEAD9FF),
+                        fontSize: 11,
+                        letterSpacing: 1.5,
                         fontWeight: FontWeight.w900,
                       ),
                     ),
-                    const SizedBox(height: 3),
-                    Text(
-                      subtitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Color(0xFFD6CBE6),
-                        fontSize: 10,
+                    const SizedBox(height: 4),
+                    const Text(
+                      'Fajr',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 30,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                    const Text(
+                      '05:12 AM',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const Spacer(),
+                    GestureDetector(
+                      onTap: () => _open(context, const PrayerScreen()),
+                      child: const Text(
+                        'VIEW PRAYER DETAILS  →',
+                        style: TextStyle(
+                          color: lime,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: .7,
+                        ),
                       ),
                     ),
                   ],
@@ -475,16 +344,167 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
+  Widget _sectionHeading(String title, String action) {
+    return Row(
+      children: [
+        Container(
+          width: 4,
+          height: 22,
+          decoration: BoxDecoration(
+            color: lime,
+            borderRadius: BorderRadius.circular(4),
+          ),
+        ),
+        const SizedBox(width: 9),
+        Text(
+          title,
+          style: const TextStyle(
+            color: ink,
+            fontSize: 19,
+            fontWeight: FontWeight.w900,
+          ),
+        ),
+        const Spacer(),
+        Text(
+          action,
+          style: const TextStyle(
+            color: purple,
+            fontSize: 10,
+            fontWeight: FontWeight.w900,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _feature(
+    String title,
+    String subtitle,
+    IconData icon,
+    Color tint,
+    VoidCallback onTap,
+    int order,
+  ) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: Duration(milliseconds: 550 + (order * 120)),
+      curve: Curves.easeOutCubic,
+      builder: (context, value, child) => Transform.translate(
+        offset: Offset(0, (1 - value) * 20),
+        child: Opacity(opacity: value, child: child),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(22),
+          child: Ink(
+            height: 132,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(22),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [tint, const Color(0xFF120A20)],
+              ),
+              border: Border.all(
+                color: const Color(0xFFB987FF).withOpacity(.36),
+                width: 1,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: tint.withOpacity(.24),
+                  blurRadius: 14,
+                  offset: const Offset(0, 5),
+                ),
+              ],
+            ),
+            child: Stack(
+              children: [
+                Positioned(
+                  right: -17,
+                  top: -18,
+                  child: Icon(
+                    icon,
+                    size: 105,
+                    color: Colors.white.withOpacity(.075),
+                  ),
+                ),
+                Positioned(
+                  right: 12,
+                  bottom: 12,
+                  child: Icon(
+                    Icons.auto_awesome,
+                    size: 16,
+                    color: lime.withOpacity(.85),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(13, 12, 10, 11),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(.13),
+                          borderRadius: BorderRadius.circular(15),
+                          border: Border.all(
+                            color: Colors.white.withOpacity(.2),
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(.12),
+                              blurRadius: 8,
+                            ),
+                          ],
+                        ),
+                        child: Icon(icon, color: lime, size: 27),
+                      ),
+                      const SizedBox(height: 9),
+                      Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        subtitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Color(0xFFD8C9E9),
+                          fontSize: 10,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _progressCard() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 17),
+      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 16),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(23),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF28133F).withOpacity(.07),
+            color: const Color(0xFF28133F).withOpacity(.08),
             blurRadius: 16,
             offset: const Offset(0, 5),
           ),
@@ -543,20 +563,13 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
-          const Icon(
-            Icons.spa_rounded,
-            color: Color(0xFF8BB64A),
-            size: 38,
-          ),
+          const Icon(Icons.spa_rounded, color: Color(0xFF8BB64A), size: 38),
         ],
       ),
     );
   }
 
   void _open(BuildContext context, Widget page) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => page),
-    );
+    Navigator.push(context, MaterialPageRoute(builder: (_) => page));
   }
 }
