@@ -1,5 +1,4 @@
 
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 class HomeNightArtwork extends StatelessWidget {
@@ -32,143 +31,167 @@ class _NightArtworkPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
 
-    // Soft purple atmospheric glow
+    // Full dark night background
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color(0xFF080612),
+            Color(0xFF17102B),
+            Color(0xFF090711),
+          ],
+        ).createShader(Offset.zero & size),
+    );
+
+    // Purple atmospheric glow
     canvas.drawCircle(
-      Offset(w * .5, h * .58),
-      w * .47,
+      Offset(w * .5, h * .62),
+      w * .55,
       Paint()
         ..shader = RadialGradient(
           colors: [
-            const Color(0xFF6531A4).withOpacity(.42),
-            const Color(0xFF27123D).withOpacity(.16),
+            const Color(0xFF7439C5).withOpacity(.42),
+            const Color(0xFF34165D).withOpacity(.18),
             Colors.transparent,
           ],
         ).createShader(
           Rect.fromCircle(
-            center: Offset(w * .5, h * .58),
-            radius: w * .47,
+            center: Offset(w * .5, h * .62),
+            radius: w * .55,
           ),
         ),
     );
 
     // Stars
     final stars = [
-      [.10, .15, 1.5], [.21, .28, 1.1], [.31, .10, 1.3],
-      [.42, .25, 1.0], [.61, .12, 1.5], [.73, .29, 1.2],
-      [.84, .14, 1.4], [.91, .38, 1.0], [.16, .48, 1.0],
-      [.78, .48, 1.3], [.34, .39, 1.1], [.55, .41, 1.0],
+      [.08, .13, 1.5],
+      [.19, .24, 1.0],
+      [.30, .11, 1.2],
+      [.41, .30, 1.0],
+      [.62, .13, 1.4],
+      [.74, .24, 1.2],
+      [.88, .12, 1.4],
+      [.94, .39, 1.0],
+      [.14, .43, 1.1],
+      [.82, .43, 1.2],
+      [.35, .40, 1.0],
+      [.57, .38, 1.0],
     ];
 
     for (final star in stars) {
-      final p = Offset(w * star[0], h * star[1]);
-      final radius = star[2];
+      final point = Offset(w * star[0], h * star[1]);
+
       canvas.drawCircle(
-        p,
-        radius * 2.8,
+        point,
+        star[2] * 3,
         Paint()
-          ..color = const Color(0xFFFFE9B2).withOpacity(.16)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
+          ..color = const Color(0xFFFFE7B0).withOpacity(.25)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
       );
+
       canvas.drawCircle(
-        p,
-        radius,
-        Paint()..color = const Color(0xFFFFF4D5),
+        point,
+        star[2],
+        Paint()..color = const Color(0xFFFFF1D0),
       );
     }
 
-    // Crescent moon glow
-    final moonCenter = Offset(w * .5, h * .27);
+    // Crescent moon
+    final moon = Offset(w * .72, h * .22);
+
     canvas.drawCircle(
-      moonCenter,
-      25,
+      moon,
+      28,
       Paint()
-        ..color = const Color(0xFFFFD98B).withOpacity(.30)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 18),
+        ..color = const Color(0xFFFFD78B).withOpacity(.25)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 19),
     );
+
     canvas.drawCircle(
-      moonCenter,
+      moon,
+      17,
+      Paint()..color = const Color(0xFFFFD98D),
+    );
+
+    canvas.drawCircle(
+      moon.translate(8, -7),
       16,
-      Paint()..color = const Color(0xFFFFD88A),
-    );
-    canvas.drawCircle(
-      moonCenter.translate(8, -7),
-      15,
-      Paint()..color = const Color(0xFF090914),
+      Paint()..color = const Color(0xFF110C20),
     );
 
-    // Mosque distant silhouette
-    final mosque = Paint()
-      ..color = const Color(0xFF171426);
-
+    // Distant mosque skyline
     final skyline = Path()
-      ..moveTo(0, h * .83)
-      ..lineTo(0, h * .70)
-      ..lineTo(w * .12, h * .70)
-      ..lineTo(w * .12, h * .62)
-      ..quadraticBezierTo(w * .18, h * .50, w * .24, h * .62)
-      ..lineTo(w * .24, h * .70)
-      ..lineTo(w * .31, h * .70)
-      ..lineTo(w * .31, h * .64)
-      ..quadraticBezierTo(w * .50, h * .36, w * .69, h * .64)
-      ..lineTo(w * .69, h * .70)
-      ..lineTo(w * .76, h * .70)
-      ..lineTo(w * .76, h * .62)
-      ..quadraticBezierTo(w * .82, h * .50, w * .88, h * .62)
-      ..lineTo(w * .88, h * .70)
-      ..lineTo(w, h * .70)
+      ..moveTo(0, h * .86)
+      ..lineTo(0, h * .72)
+      ..lineTo(w * .10, h * .72)
+      ..lineTo(w * .10, h * .64)
+      ..quadraticBezierTo(w * .17, h * .48, w * .24, h * .64)
+      ..lineTo(w * .24, h * .72)
+      ..lineTo(w * .30, h * .72)
+      ..lineTo(w * .30, h * .67)
+      ..quadraticBezierTo(w * .50, h * .34, w * .70, h * .67)
+      ..lineTo(w * .70, h * .72)
+      ..lineTo(w * .76, h * .72)
+      ..lineTo(w * .76, h * .64)
+      ..quadraticBezierTo(w * .83, h * .48, w * .90, h * .64)
+      ..lineTo(w * .90, h * .72)
+      ..lineTo(w, h * .72)
       ..lineTo(w, h)
       ..lineTo(0, h)
       ..close();
 
-    canvas.drawPath(skyline, mosque);
-
-    // Main mosque dome
-    _drawDome(
-      canvas,
-      Offset(w * .50, h * .64),
-      w * .18,
-      h * .25,
-      const Color(0xFF29203C),
+    canvas.drawPath(
+      skyline,
+      Paint()..color = const Color(0xFF100C20),
     );
 
-    // Smaller domes
+    // Main dome
     _drawDome(
       canvas,
-      Offset(w * .25, h * .70),
-      w * .085,
-      h * .15,
-      const Color(0xFF251D38),
+      Offset(w * .50, h * .72),
+      w * .20,
+      h * .32,
+      const Color(0xFF211735),
+    );
+
+    // Side domes
+    _drawDome(
+      canvas,
+      Offset(w * .25, h * .76),
+      w * .09,
+      h * .17,
+      const Color(0xFF1D1530),
     );
 
     _drawDome(
       canvas,
-      Offset(w * .75, h * .70),
-      w * .085,
-      h * .15,
-      const Color(0xFF251D38),
+      Offset(w * .75, h * .76),
+      w * .09,
+      h * .17,
+      const Color(0xFF1D1530),
     );
 
     // Minarets
-    _drawMinaret(canvas, w * .12, h * .47, h * .35);
-    _drawMinaret(canvas, w * .84, h * .43, h * .39);
+    _drawMinaret(canvas, w * .12, h * .48, h * .40);
+    _drawMinaret(canvas, w * .88, h * .48, h * .40);
 
-    // Mosque warm windows
-    final windowPaint = Paint()
-      ..color = const Color(0xFFFFD58A).withOpacity(.8);
-
-    for (final x in [.39, .47, .55, .63]) {
+    // Warm mosque windows
+    for (final x in [.40, .47, .54, .61]) {
       canvas.drawRRect(
         RRect.fromRectAndRadius(
-          Rect.fromLTWH(w * x, h * .76, w * .025, h * .055),
+          Rect.fromLTWH(w * x, h * .80, w * .025, h * .055),
           const Radius.circular(5),
         ),
-        windowPaint,
+        Paint()..color = const Color(0xFFFFD68A),
       );
     }
 
-    // Lanterns
-    _drawLantern(canvas, Offset(w * .09, h * .44), 1);
-    _drawLantern(canvas, Offset(w * .91, h * .48), .85);
+    // Hanging lanterns
+    _drawLantern(canvas, Offset(w * .09, h * .43), .95);
+    _drawLantern(canvas, Offset(w * .91, h * .45), .85);
   }
 
   void _drawDome(
@@ -195,32 +218,28 @@ class _NightArtworkPainter extends CustomPainter {
       ..close();
 
     canvas.drawPath(path, Paint()..color = color);
+
     canvas.drawLine(
       Offset(center.dx, center.dy - height),
       Offset(center.dx, center.dy - height - 10),
       Paint()
-        ..color = const Color(0xFFD9B77D)
+        ..color = const Color(0xFFD8B778)
         ..strokeWidth = 1.5,
     );
   }
 
-  void _drawMinaret(
-    Canvas canvas,
-    double x,
-    double top,
-    double height,
-  ) {
+  void _drawMinaret(Canvas canvas, double x, double top, double height) {
     final base = top + height;
-    final p = Paint()..color = const Color(0xFF211A35);
+    final paint = Paint()..color = const Color(0xFF211832);
 
     canvas.drawRect(
       Rect.fromLTWH(x - 5, top + 16, 10, height - 16),
-      p,
+      paint,
     );
 
     canvas.drawRect(
       Rect.fromLTWH(x - 9, top + 13, 18, 4),
-      p,
+      paint,
     );
 
     final cap = Path()
@@ -229,7 +248,7 @@ class _NightArtworkPainter extends CustomPainter {
       ..lineTo(x + 7, top + 13)
       ..close();
 
-    canvas.drawPath(cap, p);
+    canvas.drawPath(cap, paint);
 
     canvas.drawLine(
       Offset(x, top),
@@ -241,7 +260,7 @@ class _NightArtworkPainter extends CustomPainter {
 
     canvas.drawRect(
       Rect.fromLTWH(x - 7, base - 4, 14, 4),
-      p,
+      paint,
     );
   }
 
@@ -250,27 +269,25 @@ class _NightArtworkPainter extends CustomPainter {
     canvas.translate(center.dx, center.dy);
     canvas.scale(scale);
 
-    final gold = const Color(0xFFFFD66E);
+    const gold = Color(0xFFFFD66E);
 
     canvas.drawCircle(
       Offset.zero,
-      22,
+      23,
       Paint()
-        ..color = gold.withOpacity(.35)
+        ..color = gold.withOpacity(.30)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 17),
     );
 
-    final body = RRect.fromRectAndRadius(
-      const Rect.fromLTWH(-11, -15, 22, 31),
-      const Radius.circular(5),
-    );
-
     canvas.drawRRect(
-      body,
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(-11, -15, 22, 31),
+        const Radius.circular(5),
+      ),
       Paint()
         ..shader = const LinearGradient(
           colors: [
-            Color(0xFFB47B27),
+            Color(0xFF9C641F),
             Color(0xFFFFE6A0),
             Color(0xFF8C581D),
           ],
@@ -294,8 +311,8 @@ class _NightArtworkPainter extends CustomPainter {
     );
 
     canvas.drawLine(
-      Offset(0, -29),
-      Offset(0, -17),
+      const Offset(0, -29),
+      const Offset(0, -17),
       Paint()
         ..color = gold
         ..strokeWidth = 1.5,
