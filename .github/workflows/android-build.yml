@@ -1,23 +1,28 @@
 
-name: Build SUKOON Android APK
+name: Build SUKOON Android and Web
 
 on:
   push:
     branches:
       - main
-
   workflow_dispatch:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sukoon-deploy
+  cancel-in-progress: true
 
 jobs:
-  build:
-    name: Build Release APK
+  android:
+    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Java
@@ -32,33 +37,60 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Check Flutter Version
-        run: flutter --version
-
-      - name: Generate Android Project
-        run: |
-          if [ ! -d "android" ]; then
-            flutter create \
-              --platforms=android \
-              --org com.sukoon.app \
-              --project-name sukoon \
-              .
-          fi
+      - name: Generate Android and Web Platforms
+        run: flutter create --platforms=android,web --org com.sukoon.app --project-name sukoon .
 
       - name: Install Dependencies
         run: flutter pub get
 
-      - name: Analyze Flutter Code
+      - name: Analyze
         run: flutter analyze
 
-      - name: Build Release APK
+      - name: Build APK
         run: flutter build apk --release
 
-      - name: Upload APK Artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: SUKOON-Android-APK
           path: build/app/outputs/flutter-apk/app-release.apk
-          if-no-files-found: error
           retention-days: 14
 
+  web:
+    name: Build and Deploy Web
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate Web Platform
+        run: flutter create --platforms=web --org com.sukoon.app --project-name sukoon .
+
+      - name: Install Dependencies
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Build Web
+        run: flutter build web --release --base-href "/SUKOON/"
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
