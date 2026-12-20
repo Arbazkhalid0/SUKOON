@@ -48,7 +48,7 @@ class HomeScreen extends StatelessWidget {
                         child: _feature(
                           'Tasbeeh',
                           'Remember Allah',
-                          Icons.auto_awesome_rounded,
+                          Icons.circle_outlined,
                           const Color(0xFF37145F),
                           () => _open(context, const TasbeehScreen()),
                           1,
@@ -395,104 +395,100 @@ class HomeScreen extends StatelessWidget {
   ) {
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
-      duration: Duration(milliseconds: 550 + (order * 120)),
+      duration: Duration(milliseconds: 450 + (order * 100)),
       curve: Curves.easeOutCubic,
       builder: (context, value, child) => Transform.translate(
-        offset: Offset(0, (1 - value) * 20),
+        offset: Offset(0, (1 - value) * 12),
         child: Opacity(opacity: value, child: child),
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(19),
           child: Ink(
-            height: 132,
+            height: 112,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(22),
-              gradient: LinearGradient(
+              // Deep green-black surface like the supplied reference.
+              gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [tint, const Color(0xFF120A20)],
+                colors: [
+                  Color(0xFF061A13),
+                  Color(0xFF020D0A),
+                ],
               ),
+              borderRadius: BorderRadius.circular(19),
               border: Border.all(
-                color: const Color(0xFFB987FF).withOpacity(.36),
+                color: const Color(0xFF315440).withOpacity(.75),
                 width: 1,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: tint.withOpacity(.24),
+                  color: const Color(0xFF061A13).withOpacity(.20),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+                BoxShadow(
+                  color: tint.withOpacity(.08),
                   blurRadius: 14,
-                  offset: const Offset(0, 5),
+                  spreadRadius: -5,
                 ),
               ],
             ),
             child: Stack(
               children: [
+                // Faint oversized motif, kept subtle so the main icon stands out.
                 Positioned(
-                  right: -17,
-                  top: -18,
+                  right: -20,
+                  top: -27,
                   child: Icon(
                     icon,
-                    size: 105,
-                    color: Colors.white.withOpacity(.075),
+                    size: 100,
+                    color: Colors.white.withOpacity(.035),
                   ),
                 ),
                 Positioned(
-                  right: 12,
-                  bottom: 12,
+                  left: 0,
+                  right: 0,
+                  top: 16,
                   child: Icon(
-                    Icons.auto_awesome,
-                    size: 16,
-                    color: lime.withOpacity(.85),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(13, 12, 10, 11),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        width: 44,
-                        height: 44,
-                        decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(.13),
-                          borderRadius: BorderRadius.circular(15),
-                          border: Border.all(
-                            color: Colors.white.withOpacity(.2),
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(.12),
-                              blurRadius: 8,
-                            ),
-                          ],
-                        ),
-                        child: Icon(icon, color: lime, size: 27),
-                      ),
-                      const SizedBox(height: 9),
-                      Text(
-                        title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w900,
-                        ),
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        subtitle,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Color(0xFFD8C9E9),
-                          fontSize: 10,
-                        ),
+                    icon,
+                    size: 35,
+                    color: lime,
+                    shadows: [
+                      Shadow(
+                        color: lime.withOpacity(.38),
+                        blurRadius: 12,
                       ),
                     ],
+                  ),
+                ),
+                Positioned(
+                  left: 8,
+                  right: 8,
+                  bottom: 15,
+                  child: Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w900,
+                      height: 1.1,
+                    ),
+                  ),
+                ),
+                // Lime glint in the lower-right corner, matching the reference accent.
+                Positioned(
+                  right: 12,
+                  bottom: 10,
+                  child: Icon(
+                    Icons.auto_awesome_rounded,
+                    size: 12,
+                    color: lime.withOpacity(.75),
                   ),
                 ),
               ],
