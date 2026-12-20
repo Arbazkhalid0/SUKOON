@@ -1,6 +1,5 @@
 
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 import 'home_artwork.dart';
@@ -14,7 +13,7 @@ class HomeScreen extends StatelessWidget {
 
   static const Color purple = Color(0xFF7E3BED);
   static const Color lime = Color(0xFFC6FF34);
-  static const Color ink = Color(0xFF0A0712);
+  static const Color ink = Color(0xFF17121F);
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +31,7 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   _prayerCard(context),
                   const SizedBox(height: 23),
+
                   _sectionHeading('Explore SUKOON', 'VIEW ALL  →'),
                   const SizedBox(height: 12),
 
@@ -42,8 +42,10 @@ class HomeScreen extends StatelessWidget {
                           title: 'Namaz Tracker',
                           subtitle: 'Stay connected',
                           imagePath: 'assets/images/feature_namaz.png',
-                          onTap: () =>
-                              _open(context, const PrayerScreen()),
+                          onTap: () => _open(
+                            context,
+                            const PrayerScreen(),
+                          ),
                           glowColor: const Color(0xFFC6FF34),
                           order: 0,
                         ),
@@ -54,9 +56,11 @@ class HomeScreen extends StatelessWidget {
                           title: 'Tasbeeh',
                           subtitle: 'Remember Allah',
                           imagePath: 'assets/images/feature_tasbeeh.png',
-                          onTap: () =>
-                              _open(context, const TasbeehScreen()),
-                          glowColor: const Color(0xFFCE9AFF),
+                          onTap: () => _open(
+                            context,
+                            const TasbeehScreen(),
+                          ),
+                          glowColor: const Color(0xFFB68AFF),
                           order: 1,
                         ),
                       ),
@@ -72,9 +76,11 @@ class HomeScreen extends StatelessWidget {
                           title: 'Azkar',
                           subtitle: 'Daily remembrance',
                           imagePath: 'assets/images/feature_azkar.png',
-                          onTap: () =>
-                              _open(context, const AzkarScreen()),
-                          glowColor: const Color(0xFFE5C6FF),
+                          onTap: () => _open(
+                            context,
+                            const AzkarScreen(),
+                          ),
+                          glowColor: const Color(0xFFE0B9FF),
                           order: 2,
                         ),
                       ),
@@ -84,8 +90,10 @@ class HomeScreen extends StatelessWidget {
                           title: 'Islamic Calendar',
                           subtitle: 'Important dates',
                           imagePath: 'assets/images/feature_calendar.png',
-                          onTap: () =>
-                              _open(context, const CalendarScreen()),
+                          onTap: () => _open(
+                            context,
+                            const CalendarScreen(),
+                          ),
                           glowColor: const Color(0xFFFFD98A),
                           order: 3,
                         ),
@@ -118,7 +126,9 @@ class HomeScreen extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          const Positioned.fill(child: HomeNightArtwork()),
+          const Positioned.fill(
+            child: HomeNightArtwork(),
+          ),
 
           Positioned(
             top: 8,
@@ -129,7 +139,9 @@ class HomeScreen extends StatelessWidget {
           Positioned(
             top: 8,
             right: 11,
-            child: _headerButton(Icons.notifications_none_rounded),
+            child: _headerButton(
+              Icons.notifications_none_rounded,
+            ),
           ),
 
           const Positioned(
@@ -146,8 +158,14 @@ class HomeScreen extends StatelessWidget {
                     fontWeight: FontWeight.w800,
                     letterSpacing: 3.2,
                     shadows: [
-                      Shadow(color: Color(0xFFB66BFF), blurRadius: 22),
-                      Shadow(color: Color(0xFFFFD98D), blurRadius: 10),
+                      Shadow(
+                        color: Color(0xFFB66BFF),
+                        blurRadius: 22,
+                      ),
+                      Shadow(
+                        color: Color(0xFFFFD98D),
+                        blurRadius: 10,
+                      ),
                     ],
                   ),
                 ),
@@ -158,9 +176,6 @@ class HomeScreen extends StatelessWidget {
                     color: Color(0xFFE9DDFB),
                     fontSize: 12,
                     letterSpacing: 1.5,
-                    shadows: [
-                      Shadow(color: Colors.black, blurRadius: 8),
-                    ],
                   ),
                 ),
               ],
@@ -179,8 +194,8 @@ class HomeScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(24),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(.30),
-                    blurRadius: 22,
+                    color: Colors.black.withOpacity(.25),
+                    blurRadius: 20,
                     offset: const Offset(0, 7),
                   ),
                 ],
@@ -337,8 +352,10 @@ class HomeScreen extends StatelessWidget {
                   ),
                   const Spacer(),
                   GestureDetector(
-                    onTap: () =>
-                        _open(context, const PrayerScreen()),
+                    onTap: () => _open(
+                      context,
+                      const PrayerScreen(),
+                    ),
                     child: const Text(
                       'VIEW PRAYER DETAILS  →',
                       style: TextStyle(
@@ -391,7 +408,6 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  // 3D NOOR GLASS FEATURE BUTTONS
   Widget _feature({
     required String title,
     required String subtitle,
@@ -400,7 +416,7 @@ class HomeScreen extends StatelessWidget {
     required Color glowColor,
     required int order,
   }) {
-    return _NoorGlassCard(
+    return _TransparentGlassCard(
       title: title,
       subtitle: subtitle,
       imagePath: imagePath,
@@ -413,7 +429,10 @@ class HomeScreen extends StatelessWidget {
   Widget _progressCard() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 16),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 15,
+        vertical: 16,
+      ),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(23),
@@ -497,9 +516,12 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-// GLASS CARD WITH REFLECTION, GLOW AND SHINE
-class _NoorGlassCard extends StatefulWidget {
-  const _NoorGlassCard({
+// ------------------------------------------------------
+// TRANSPARENT 3D GLASS FEATURE BUTTON
+// ------------------------------------------------------
+
+class _TransparentGlassCard extends StatefulWidget {
+  const _TransparentGlassCard({
     required this.title,
     required this.subtitle,
     required this.imagePath,
@@ -516,13 +538,16 @@ class _NoorGlassCard extends StatefulWidget {
   final int order;
 
   @override
-  State<_NoorGlassCard> createState() => _NoorGlassCardState();
+  State<_TransparentGlassCard> createState() =>
+      _TransparentGlassCardState();
 }
 
-class _NoorGlassCardState extends State<_NoorGlassCard>
+class _TransparentGlassCardState
+    extends State<_TransparentGlassCard>
     with TickerProviderStateMixin {
   late final AnimationController _shineController;
   late final AnimationController _floatController;
+
   bool _pressed = false;
 
   @override
@@ -531,12 +556,14 @@ class _NoorGlassCardState extends State<_NoorGlassCard>
 
     _shineController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 3200),
+      duration: const Duration(milliseconds: 2800),
     )..repeat();
 
     _floatController = AnimationController(
       vsync: this,
-      duration: Duration(milliseconds: 2400 + widget.order * 180),
+      duration: Duration(
+        milliseconds: 2600 + widget.order * 180,
+      ),
     )..repeat(reverse: true);
   }
 
@@ -552,9 +579,11 @@ class _NoorGlassCardState extends State<_NoorGlassCard>
     return AnimatedBuilder(
       animation: _floatController,
       builder: (context, child) {
-        final float = _floatController.value;
         return Transform.translate(
-          offset: Offset(0, -1.5 + (float * 3)),
+          offset: Offset(
+            0,
+            -1 + _floatController.value * 2,
+          ),
           child: child,
         );
       },
@@ -565,23 +594,25 @@ class _NoorGlassCardState extends State<_NoorGlassCard>
         onTap: widget.onTap,
         child: AnimatedScale(
           scale: _pressed ? .965 : 1,
-          duration: const Duration(milliseconds: 140),
+          duration: const Duration(milliseconds: 150),
           curve: Curves.easeOut,
           child: Container(
             height: 146,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(23),
+
+              // Very soft 3D shadow, not a purple filled card.
               boxShadow: [
                 BoxShadow(
-                  color: widget.glowColor.withOpacity(.23),
-                  blurRadius: 22,
-                  spreadRadius: -2,
+                  color: const Color(0xFF76529A).withOpacity(.13),
+                  blurRadius: 18,
+                  spreadRadius: 1,
                   offset: const Offset(0, 8),
                 ),
                 BoxShadow(
-                  color: const Color(0xFF5A1C91).withOpacity(.18),
-                  blurRadius: 10,
-                  offset: const Offset(0, 3),
+                  color: Colors.white.withOpacity(.85),
+                  blurRadius: 5,
+                  offset: const Offset(-2, -2),
                 ),
               ],
             ),
@@ -589,12 +620,12 @@ class _NoorGlassCardState extends State<_NoorGlassCard>
               borderRadius: BorderRadius.circular(23),
               child: Stack(
                 children: [
-                  // Glass background and blur
+                  // Actual transparent glass.
                   Positioned.fill(
                     child: BackdropFilter(
                       filter: ImageFilter.blur(
-                        sigmaX: 13,
-                        sigmaY: 13,
+                        sigmaX: 12,
+                        sigmaY: 12,
                       ),
                       child: Container(
                         decoration: BoxDecoration(
@@ -602,9 +633,9 @@ class _NoorGlassCardState extends State<_NoorGlassCard>
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                             colors: [
-                              const Color(0xFFB987F0).withOpacity(.82),
-                              const Color(0xFF7136B3).withOpacity(.84),
-                              const Color(0xFF351451).withOpacity(.94),
+                              Colors.white.withOpacity(.34),
+                              Colors.white.withOpacity(.17),
+                              const Color(0xFFECE3F8).withOpacity(.20),
                             ],
                           ),
                         ),
@@ -612,19 +643,18 @@ class _NoorGlassCardState extends State<_NoorGlassCard>
                     ),
                   ),
 
-                  // Soft inner light
+                  // Soft light reflection at the top.
                   Positioned(
-                    top: -42,
-                    left: -25,
+                    top: 0,
+                    left: 15,
+                    right: 15,
                     child: Container(
-                      width: 170,
-                      height: 115,
+                      height: 2,
                       decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: RadialGradient(
+                        gradient: LinearGradient(
                           colors: [
-                            Colors.white.withOpacity(.48),
-                            const Color(0xFFD8B6FF).withOpacity(.16),
+                            Colors.transparent,
+                            Colors.white.withOpacity(.95),
                             Colors.transparent,
                           ],
                         ),
@@ -632,34 +662,37 @@ class _NoorGlassCardState extends State<_NoorGlassCard>
                     ),
                   ),
 
-                  // Glass reflection on right
+                  // Very subtle glass reflection.
                   Positioned(
-                    right: -36,
-                    top: 27,
+                    top: -45,
+                    right: -38,
                     child: Container(
                       width: 125,
                       height: 125,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: Colors.white.withOpacity(.18),
-                          width: 10,
+                          color: Colors.white.withOpacity(.28),
+                          width: 9,
                         ),
                       ),
                     ),
                   ),
 
-                  // Main card content
+                  // Icon and text.
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(9, 7, 9, 9),
+                    padding: const EdgeInsets.fromLTRB(
+                      9, 7, 9, 9,
+                    ),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Expanded(
                           child: Center(
-                            child: _GlassFeatureImage(
+                            child: _IconShine(
                               imagePath: widget.imagePath,
                               glowColor: widget.glowColor,
+                              controller: _shineController,
                             ),
                           ),
                         ),
@@ -669,15 +702,13 @@ class _NoorGlassCardState extends State<_NoorGlassCard>
                           overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.center,
                           style: const TextStyle(
-                            color: Colors.white,
+                            color: Color(0xFF251B31),
                             fontSize: 14.5,
                             fontWeight: FontWeight.w900,
-                            letterSpacing: .1,
                             shadows: [
                               Shadow(
-                                color: Color(0x990E061B),
-                                blurRadius: 8,
-                                offset: Offset(0, 2),
+                                color: Colors.white,
+                                blurRadius: 5,
                               ),
                             ],
                           ),
@@ -688,65 +719,24 @@ class _NoorGlassCardState extends State<_NoorGlassCard>
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Colors.white.withOpacity(.90),
+                          style: const TextStyle(
+                            color: Color(0xFF655B70),
                             fontSize: 10.5,
                             fontWeight: FontWeight.w600,
-                            shadows: const [
-                              Shadow(
-                                color: Color(0x770E061B),
-                                blurRadius: 5,
-                              ),
-                            ],
                           ),
                         ),
                       ],
                     ),
                   ),
 
-                  // Moving shine strip
-                  Positioned.fill(
-                    child: IgnorePointer(
-                      child: AnimatedBuilder(
-                        animation: _shineController,
-                        builder: (context, child) {
-                          final position = _shineController.value;
-                          return FractionalTranslation(
-                            translation: Offset(
-                              -1.8 + (position * 3.6),
-                              0,
-                            ),
-                            child: Transform.rotate(
-                              angle: -.22,
-                              child: Container(
-                                width: 48,
-                                decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                    colors: [
-                                      Colors.transparent,
-                                      Colors.white.withOpacity(.02),
-                                      Colors.white.withOpacity(.25),
-                                      Colors.white.withOpacity(.04),
-                                      Colors.transparent,
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-
-                  // Fine glowing glass border
+                  // Fine transparent glass border.
                   Positioned.fill(
                     child: IgnorePointer(
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(23),
                           border: Border.all(
-                            color: Colors.white.withOpacity(.48),
+                            color: Colors.white.withOpacity(.88),
                             width: 1.25,
                           ),
                         ),
@@ -754,20 +744,19 @@ class _NoorGlassCardState extends State<_NoorGlassCard>
                     ),
                   ),
 
-                  // Small sparkle
-                  Positioned(
-                    right: 10,
-                    bottom: 10,
-                    child: Icon(
-                      Icons.auto_awesome_rounded,
-                      color: const Color(0xFFFFFFB8),
-                      size: 15,
-                      shadows: [
-                        Shadow(
-                          color: widget.glowColor.withOpacity(.95),
-                          blurRadius: 12,
+                  // Soft purple edge glow.
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(23),
+                          border: Border.all(
+                            color: const Color(0xFF9B6DCE)
+                                .withOpacity(.23),
+                            width: 2,
+                          ),
                         ),
-                      ],
+                      ),
                     ),
                   ),
                 ],
@@ -780,15 +769,20 @@ class _NoorGlassCardState extends State<_NoorGlassCard>
   }
 }
 
-// IMAGE WITH SOFT 3D GLOW
-class _GlassFeatureImage extends StatelessWidget {
-  const _GlassFeatureImage({
+// ------------------------------------------------------
+// SHINING IMAGE - LIGHT PASSES OVER THE ICON ONLY
+// ------------------------------------------------------
+
+class _IconShine extends StatelessWidget {
+  const _IconShine({
     required this.imagePath,
     required this.glowColor,
+    required this.controller,
   });
 
   final String imagePath;
   final Color glowColor;
+  final AnimationController controller;
 
   @override
   Widget build(BuildContext context) {
@@ -798,20 +792,17 @@ class _GlassFeatureImage extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
+          // Glow behind the icon.
           Container(
-            width: 105,
-            height: 82,
+            width: 95,
+            height: 75,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: glowColor.withOpacity(.38),
-                  blurRadius: 24,
-                  spreadRadius: 2,
-                ),
-                BoxShadow(
-                  color: Colors.white.withOpacity(.15),
-                  blurRadius: 15,
+                  color: glowColor.withOpacity(.28),
+                  blurRadius: 22,
+                  spreadRadius: 1,
                 ),
               ],
             ),
@@ -826,10 +817,47 @@ class _GlassFeatureImage extends StatelessWidget {
             errorBuilder: (context, error, stackTrace) {
               return const Icon(
                 Icons.image_not_supported_outlined,
-                color: Color(0xFFC6FF34),
+                color: Color(0xFF7E3BED),
                 size: 34,
               );
             },
+          ),
+
+          // Moving shine is limited to the icon area.
+          Positioned.fill(
+            child: IgnorePointer(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(28),
+                child: AnimatedBuilder(
+                  animation: controller,
+                  builder: (context, child) {
+                    return FractionalTranslation(
+                      translation: Offset(
+                        -1.5 + controller.value * 3,
+                        0,
+                      ),
+                      child: Transform.rotate(
+                        angle: -.32,
+                        child: Container(
+                          width: 24,
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: [
+                                Colors.transparent,
+                                Colors.white.withOpacity(.02),
+                                Colors.white.withOpacity(.68),
+                                Colors.white.withOpacity(.08),
+                                Colors.transparent,
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
           ),
         ],
       ),
