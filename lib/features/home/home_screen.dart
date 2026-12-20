@@ -405,100 +405,171 @@ class HomeScreen extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(19),
+          borderRadius: BorderRadius.circular(20),
           child: Ink(
-            height: 112,
+            height: 132,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  Color(0xFF061A13),
-                  Color(0xFF020D0A),
+                  Color(0xFF32105D),
+                  Color(0xFF1B0B32),
+                  Color(0xFF10091F),
                 ],
+                stops: [0.0, .56, 1.0],
               ),
-              borderRadius: BorderRadius.circular(19),
+              borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: const Color(0xFF315440).withOpacity(.75),
+                color: const Color(0xFF9860D1).withOpacity(.52),
                 width: 1,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF061A13).withOpacity(.18),
-                  blurRadius: 9,
+                  color: tint.withOpacity(.19),
+                  blurRadius: 18,
+                  spreadRadius: -3,
+                  offset: const Offset(0, 7),
+                ),
+                BoxShadow(
+                  color: Colors.black.withOpacity(.16),
+                  blurRadius: 8,
                   offset: const Offset(0, 4),
                 ),
               ],
             ),
-            child: Stack(
-              clipBehavior: Clip.hardEdge,
-              children: [
-                Positioned(
-                  right: -18,
-                  top: -23,
-                  child: Image.asset(
-                    imagePath,
-                    width: 105,
-                    height: 105,
-                    fit: BoxFit.contain,
-                    opacity: const AlwaysStoppedAnimation(.055),
-                  ),
-                ),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(
-                          left: 12,
-                          right: 12,
-                          top: 5,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(19),
+              child: Stack(
+                children: [
+                  // Soft decorative light in the upper corner.
+                  Positioned(
+                    top: -42,
+                    right: -34,
+                    child: Container(
+                      width: 118,
+                      height: 118,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: RadialGradient(
+                          colors: [
+                            tint.withOpacity(.35),
+                            tint.withOpacity(.08),
+                            Colors.transparent,
+                          ],
                         ),
-                        child: Center(
-                          child: Image.asset(
-                            imagePath,
-                            width: 65,
-                            height: 65,
-                            fit: BoxFit.contain,
-                            filterQuality: FilterQuality.high,
-                            errorBuilder: (context, error, stackTrace) {
-                              return Icon(
-                                Icons.image_not_supported_outlined,
-                                color: lime,
-                                size: 34,
-                              );
-                            },
+                      ),
+                    ),
+                  ),
+                  // Fine decorative ring gives the card depth without competing
+                  // with the actual artwork.
+                  Positioned(
+                    right: -24,
+                    bottom: -42,
+                    child: Container(
+                      width: 112,
+                      height: 112,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: Colors.white.withOpacity(.055),
+                          width: 10,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(9, 7, 9, 8),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Container(
+                                width: 82,
+                                height: 72,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  gradient: RadialGradient(
+                                    colors: [
+                                      tint.withOpacity(.28),
+                                      tint.withOpacity(.09),
+                                      Colors.transparent,
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              Image.asset(
+                                imagePath,
+                                width: 91,
+                                height: 78,
+                                fit: BoxFit.contain,
+                                filterQuality: FilterQuality.high,
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Icon(
+                                    Icons.image_not_supported_outlined,
+                                    color: const Color(0xFFC6FF34),
+                                    size: 32,
+                                  );
+                                },
+                              ),
+                            ],
                           ),
                         ),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(5, 0, 5, 13),
-                      child: Text(
-                        title,
-                        textAlign: TextAlign.center,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w900,
-                          height: 1.1,
+                        Text(
+                          title,
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w800,
+                            height: 1.1,
+                            letterSpacing: .1,
+                          ),
                         ),
+                        const SizedBox(height: 4),
+                        Text(
+                          subtitle,
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: Colors.white.withOpacity(.68),
+                            fontSize: 10,
+                            fontWeight: FontWeight.w500,
+                            height: 1.1,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Positioned(
+                    right: 9,
+                    bottom: 8,
+                    child: Icon(
+                      Icons.auto_awesome_rounded,
+                      size: 11,
+                      color: const Color(0xFFC6FF34).withOpacity(.88),
+                    ),
+                  ),
+                  Positioned(
+                    left: 0,
+                    top: 18,
+                    bottom: 18,
+                    child: Container(
+                      width: 2,
+                      decoration: BoxDecoration(
+                        color: tint.withOpacity(.72),
+                        borderRadius: BorderRadius.circular(4),
                       ),
                     ),
-                  ],
-                ),
-                Positioned(
-                  right: 11,
-                  bottom: 9,
-                  child: Icon(
-                    Icons.auto_awesome_rounded,
-                    size: 12,
-                    color: lime.withOpacity(.8),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
