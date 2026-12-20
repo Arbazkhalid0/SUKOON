@@ -31,7 +31,7 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   _prayerCard(context),
                   const SizedBox(height: 23),
-                  _sectionHeading('Explore SUKOON', 'VIEW ALL  →'),
+                  _sectionHeading('Explore SUKOON'),
                   const SizedBox(height: 12),
 
                   Row(
@@ -89,7 +89,7 @@ class HomeScreen extends StatelessWidget {
                   ),
 
                   const SizedBox(height: 22),
-                  _sectionHeading('Your Progress', 'VIEW ALL  →'),
+                  _sectionHeading('Your Progress'),
                   const SizedBox(height: 12),
                   _progressCard(),
                 ],
@@ -286,7 +286,6 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
             ),
-
             Positioned.fill(
               child: DecoratedBox(
                 decoration: BoxDecoration(
@@ -301,7 +300,6 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
             ),
-
             Padding(
               padding: const EdgeInsets.fromLTRB(19, 15, 16, 13),
               child: Column(
@@ -355,7 +353,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _sectionHeading(String title, String action) {
+  Widget _sectionHeading(String title) {
     return Row(
       children: [
         Container(
@@ -376,9 +374,9 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
         const Spacer(),
-        Text(
-          action,
-          style: const TextStyle(
+        const Text(
+          'VIEW ALL  →',
+          style: TextStyle(
             color: purple,
             fontSize: 10,
             fontWeight: FontWeight.w900,
@@ -519,8 +517,7 @@ class _TransparentGlassCard extends StatefulWidget {
       _TransparentGlassCardState();
 }
 
-class _TransparentGlassCardState
-    extends State<_TransparentGlassCard>
+class _TransparentGlassCardState extends State<_TransparentGlassCard>
     with TickerProviderStateMixin {
   late final AnimationController _shineController;
   late final AnimationController _floatController;
@@ -533,14 +530,12 @@ class _TransparentGlassCardState
 
     _shineController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 2800),
+      duration: Duration(milliseconds: 2600 + widget.order * 230),
     )..repeat();
 
     _floatController = AnimationController(
       vsync: this,
-      duration: Duration(
-        milliseconds: 2600 + widget.order * 180,
-      ),
+      duration: Duration(milliseconds: 3000 + widget.order * 250),
     )..repeat(reverse: true);
   }
 
@@ -557,61 +552,59 @@ class _TransparentGlassCardState
       animation: _floatController,
       builder: (context, child) {
         return Transform.translate(
-          offset: Offset(
-            0,
-            -1 + _floatController.value * 2,
-          ),
+          offset: Offset(0, -.8 + _floatController.value * 1.6),
           child: child,
         );
       },
       child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTapDown: (_) => setState(() => _pressed = true),
         onTapCancel: () => setState(() => _pressed = false),
         onTapUp: (_) => setState(() => _pressed = false),
         onTap: widget.onTap,
         child: AnimatedScale(
           scale: _pressed ? .965 : 1,
-          duration: const Duration(milliseconds: 150),
-          curve: Curves.easeOut,
+          duration: const Duration(milliseconds: 160),
+          curve: Curves.easeOutCubic,
           child: Container(
             height: 146,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(23),
+              borderRadius: BorderRadius.circular(24),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF76529A).withOpacity(.13),
-                  blurRadius: 18,
+                  color: const Color(0xFF76529A).withOpacity(.12),
+                  blurRadius: 19,
                   spreadRadius: 1,
                   offset: const Offset(0, 8),
                 ),
                 BoxShadow(
-                  color: Colors.white.withOpacity(.85),
-                  blurRadius: 5,
-                  offset: const Offset(-2, -2),
+                  color: const Color(0xFFB58AFF).withOpacity(.08),
+                  blurRadius: 8,
+                  offset: const Offset(0, -2),
                 ),
               ],
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(23),
+              borderRadius: BorderRadius.circular(24),
               child: Stack(
+                clipBehavior: Clip.hardEdge,
                 children: [
-                  // Transparent glass with a very light purple-pink tint.
                   Positioned.fill(
                     child: BackdropFilter(
                       filter: ImageFilter.blur(
-                        sigmaX: 14,
-                        sigmaY: 14,
+                        sigmaX: 13,
+                        sigmaY: 13,
                       ),
-                      child: Container(
+                      child: DecoratedBox(
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                             colors: [
-                              Colors.white.withOpacity(.32),
-                              const Color(0xFFE9D9FF).withOpacity(.22),
-                              const Color(0xFFF7DDF0).withOpacity(.13),
-                              Colors.white.withOpacity(.24),
+                              Colors.white.withOpacity(.48),
+                              const Color(0xFFE8D9FF).withOpacity(.19),
+                              const Color(0xFFF4DDF2).withOpacity(.13),
+                              Colors.white.withOpacity(.38),
                             ],
                           ),
                         ),
@@ -619,38 +612,17 @@ class _TransparentGlassCardState
                     ),
                   ),
 
-                  // Gentle pink-purple ambient light.
-                  Positioned(
-                    top: -35,
-                    left: -25,
-                    child: Container(
-                      width: 130,
-                      height: 90,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: RadialGradient(
-                          colors: [
-                            const Color(0xFFDDBBFF).withOpacity(.25),
-                            const Color(0xFFFFD9F2).withOpacity(.10),
-                            Colors.transparent,
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  // Subtle glass reflection - static, no moving shine.
                   Positioned(
                     top: 0,
-                    left: 16,
-                    right: 16,
+                    left: 18,
+                    right: 18,
                     child: Container(
                       height: 2,
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [
                             Colors.transparent,
-                            Colors.white.withOpacity(.90),
+                            Colors.white.withOpacity(.95),
                             Colors.transparent,
                           ],
                         ),
@@ -658,26 +630,24 @@ class _TransparentGlassCardState
                     ),
                   ),
 
-                  // Static curved glass reflection.
                   Positioned(
-                    top: 28,
+                    top: -46,
                     right: -38,
                     child: Container(
-                      width: 120,
-                      height: 120,
+                      width: 145,
+                      height: 145,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: Colors.white.withOpacity(.19),
-                          width: 9,
+                          color: const Color(0xFFB58AFF).withOpacity(.12),
+                          width: 13,
                         ),
                       ),
                     ),
                   ),
 
-                  // Image and text stay inside their own card.
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+                    padding: const EdgeInsets.fromLTRB(8, 7, 8, 8),
                     child: Column(
                       children: [
                         Expanded(
@@ -686,6 +656,7 @@ class _TransparentGlassCardState
                               imagePath: widget.imagePath,
                               glowColor: widget.glowColor,
                               controller: _shineController,
+                              order: widget.order,
                             ),
                           ),
                         ),
@@ -723,31 +694,28 @@ class _TransparentGlassCardState
                     ),
                   ),
 
-                  // Glass border.
                   Positioned.fill(
                     child: IgnorePointer(
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(23),
+                          borderRadius: BorderRadius.circular(24),
                           border: Border.all(
                             color: Colors.white.withOpacity(.92),
-                            width: 1.3,
+                            width: 1.25,
                           ),
                         ),
                       ),
                     ),
                   ),
 
-                  // Delicate purple-pink edge.
                   Positioned.fill(
                     child: IgnorePointer(
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(23),
+                          borderRadius: BorderRadius.circular(24),
                           border: Border.all(
-                            color: const Color(0xFFB78CEB)
-                                .withOpacity(.25),
-                            width: 2,
+                            color: const Color(0xFF9E78C9).withOpacity(.20),
+                            width: 1.5,
                           ),
                         ),
                       ),
@@ -764,7 +732,7 @@ class _TransparentGlassCardState
 }
 
 // --------------------------------------------------
-// SMALLER IMAGE + SHINE ONLY ON THE IMAGE
+// ICON IMAGE: INDIVIDUAL GLOW + MOVING SHINE
 // --------------------------------------------------
 
 class _IconShine extends StatelessWidget {
@@ -772,91 +740,104 @@ class _IconShine extends StatelessWidget {
     required this.imagePath,
     required this.glowColor,
     required this.controller,
+    required this.order,
   });
 
   final String imagePath;
   final Color glowColor;
   final AnimationController controller;
+  final int order;
 
   @override
   Widget build(BuildContext context) {
+    final double imageWidth = order == 1
+        ? 82
+        : order == 3
+            ? 82
+            : 90;
+
     return SizedBox(
-      width: 108,
-      height: 78,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          // Soft glow behind image.
-          Container(
-            width: 82,
-            height: 65,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: glowColor.withOpacity(.25),
-                  blurRadius: 17,
-                  spreadRadius: 1,
+      width: 98,
+      height: 70,
+      child: AnimatedBuilder(
+        animation: controller,
+        builder: (context, child) {
+          final pulse = .35 + (controller.value * .25);
+          final sweep = (controller.value + order * .19) % 1.0;
+
+          return Stack(
+            alignment: Alignment.center,
+            children: [
+              Container(
+                width: 76,
+                height: 58,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      glowColor.withOpacity(.16 + pulse * .22),
+                      glowColor.withOpacity(.07),
+                      Colors.transparent,
+                    ],
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: glowColor.withOpacity(.17 + pulse * .13),
+                      blurRadius: 17,
+                      spreadRadius: 1,
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ),
+              ),
 
-          // Image is smaller and clipped to its own area.
-          ClipRect(
-            child: Image.asset(
-              imagePath,
-              width: 104,
-              height: 76,
-              fit: BoxFit.contain,
-              filterQuality: FilterQuality.high,
-              errorBuilder: (context, error, stackTrace) {
-                return const Icon(
-                  Icons.image_not_supported_outlined,
-                  color: Color(0xFF7E3BED),
-                  size: 32,
-                );
-              },
-            ),
-          ),
+              ClipRect(
+                child: Image.asset(
+                  imagePath,
+                  width: imageWidth,
+                  height: 66,
+                  fit: BoxFit.contain,
+                  alignment: Alignment.center,
+                  filterQuality: FilterQuality.high,
+                  errorBuilder: (context, error, stackTrace) {
+                    return const Icon(
+                      Icons.image_not_supported_outlined,
+                      color: Color(0xFF7E3BED),
+                      size: 30,
+                    );
+                  },
+                ),
+              ),
 
-          // Shine is clipped to the icon area only.
-          Positioned.fill(
-            child: IgnorePointer(
-              child: ClipRect(
-                child: AnimatedBuilder(
-                  animation: controller,
-                  builder: (context, child) {
-                    return Align(
-                      alignment: Alignment(
-                        -1.5 + controller.value * 3,
-                        0,
-                      ),
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: ClipRect(
+                    child: Align(
+                      alignment: Alignment(-1.35 + sweep * 2.7, 0),
                       child: Transform.rotate(
-                        angle: -.32,
+                        angle: -.30,
                         child: Container(
-                          width: 17,
-                          height: 76,
+                          width: 13,
+                          height: 61,
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               colors: [
                                 Colors.transparent,
-                                Colors.white.withOpacity(.04),
-                                Colors.white.withOpacity(.72),
-                                Colors.white.withOpacity(.06),
+                                Colors.white.withOpacity(.05),
+                                Colors.white.withOpacity(.78),
+                                Colors.white.withOpacity(.08),
                                 Colors.transparent,
                               ],
                             ),
                           ),
                         ),
                       ),
-                    );
-                  },
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ),
-        ],
+            ],
+          );
+        },
       ),
     );
   }
