@@ -37,7 +37,7 @@ class HomeScreen extends StatelessWidget {
                         child: _feature(
                           'Namaz Tracker',
                           'Stay connected',
-                          Icons.mosque_rounded,
+                          'assets/images/feature_namaz.png',
                           const Color(0xFF6826B9),
                           () => _open(context, const PrayerScreen()),
                           0,
@@ -48,7 +48,7 @@ class HomeScreen extends StatelessWidget {
                         child: _feature(
                           'Tasbeeh',
                           'Remember Allah',
-                          Icons.circle_outlined,
+                          'assets/images/feature_tasbeeh.png',
                           const Color(0xFF37145F),
                           () => _open(context, const TasbeehScreen()),
                           1,
@@ -63,7 +63,7 @@ class HomeScreen extends StatelessWidget {
                         child: _feature(
                           'Azkar',
                           'Daily remembrance',
-                          Icons.menu_book_rounded,
+                          'assets/images/feature_azkar.png',
                           const Color(0xFF54218D),
                           () => _open(context, const AzkarScreen()),
                           2,
@@ -74,7 +74,7 @@ class HomeScreen extends StatelessWidget {
                         child: _feature(
                           'Islamic Calendar',
                           'Important dates',
-                          Icons.calendar_month_rounded,
+                          'assets/images/feature_calendar.png',
                           const Color(0xFF291044),
                           () => _open(context, const CalendarScreen()),
                           3,
@@ -388,17 +388,17 @@ class HomeScreen extends StatelessWidget {
   Widget _feature(
     String title,
     String subtitle,
-    IconData icon,
+    String imagePath,
     Color tint,
     VoidCallback onTap,
     int order,
   ) {
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
-      duration: Duration(milliseconds: 450 + (order * 100)),
+      duration: Duration(milliseconds: 500 + (order * 110)),
       curve: Curves.easeOutCubic,
       builder: (context, value, child) => Transform.translate(
-        offset: Offset(0, (1 - value) * 12),
+        offset: Offset(0, (1 - value) * 14),
         child: Opacity(opacity: value, child: child),
       ),
       child: Material(
@@ -409,7 +409,6 @@ class HomeScreen extends StatelessWidget {
           child: Ink(
             height: 112,
             decoration: BoxDecoration(
-              // Deep green-black surface like the supplied reference.
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -425,70 +424,78 @@ class HomeScreen extends StatelessWidget {
               ),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF061A13).withOpacity(.20),
-                  blurRadius: 10,
+                  color: const Color(0xFF061A13).withOpacity(.18),
+                  blurRadius: 9,
                   offset: const Offset(0, 4),
-                ),
-                BoxShadow(
-                  color: tint.withOpacity(.08),
-                  blurRadius: 14,
-                  spreadRadius: -5,
                 ),
               ],
             ),
             child: Stack(
+              clipBehavior: Clip.hardEdge,
               children: [
-                // Faint oversized motif, kept subtle so the main icon stands out.
                 Positioned(
-                  right: -20,
-                  top: -27,
-                  child: Icon(
-                    icon,
-                    size: 100,
-                    color: Colors.white.withOpacity(.035),
+                  right: -18,
+                  top: -23,
+                  child: Image.asset(
+                    imagePath,
+                    width: 105,
+                    height: 105,
+                    fit: BoxFit.contain,
+                    opacity: const AlwaysStoppedAnimation(.055),
                   ),
                 ),
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  top: 16,
-                  child: Icon(
-                    icon,
-                    size: 35,
-                    color: lime,
-                    shadows: [
-                      Shadow(
-                        color: lime.withOpacity(.38),
-                        blurRadius: 12,
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(
+                          left: 12,
+                          right: 12,
+                          top: 5,
+                        ),
+                        child: Center(
+                          child: Image.asset(
+                            imagePath,
+                            width: 65,
+                            height: 65,
+                            fit: BoxFit.contain,
+                            filterQuality: FilterQuality.high,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Icon(
+                                Icons.image_not_supported_outlined,
+                                color: lime,
+                                size: 34,
+                              );
+                            },
+                          ),
+                        ),
                       ),
-                    ],
-                  ),
-                ),
-                Positioned(
-                  left: 8,
-                  right: 8,
-                  bottom: 15,
-                  child: Text(
-                    title,
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w900,
-                      height: 1.1,
                     ),
-                  ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(5, 0, 5, 13),
+                      child: Text(
+                        title,
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w900,
+                          height: 1.1,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-                // Lime glint in the lower-right corner, matching the reference accent.
                 Positioned(
-                  right: 12,
-                  bottom: 10,
+                  right: 11,
+                  bottom: 9,
                   child: Icon(
                     Icons.auto_awesome_rounded,
                     size: 12,
-                    color: lime.withOpacity(.75),
+                    color: lime.withOpacity(.8),
                   ),
                 ),
               ],
