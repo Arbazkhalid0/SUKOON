@@ -31,9 +31,8 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   _prayerCard(context),
                   const SizedBox(height: 23),
-                  _sectionHeading('Explore SUKOON'),
+                  _sectionHeading('Explore SUKOON', 'VIEW ALL  →'),
                   const SizedBox(height: 12),
-
                   Row(
                     children: [
                       Expanded(
@@ -41,7 +40,8 @@ class HomeScreen extends StatelessWidget {
                           title: 'Namaz Tracker',
                           subtitle: 'Stay connected',
                           imagePath: 'assets/images/feature_namaz.png',
-                          onTap: () => _open(context, const PrayerScreen()),
+                          onTap: () =>
+                              _open(context, const PrayerScreen()),
                           glowColor: const Color(0xFFC6FF34),
                           order: 0,
                         ),
@@ -52,16 +52,15 @@ class HomeScreen extends StatelessWidget {
                           title: 'Tasbeeh',
                           subtitle: 'Remember Allah',
                           imagePath: 'assets/images/feature_tasbeeh.png',
-                          onTap: () => _open(context, const TasbeehScreen()),
+                          onTap: () =>
+                              _open(context, const TasbeehScreen()),
                           glowColor: const Color(0xFFB68AFF),
                           order: 1,
                         ),
                       ),
                     ],
                   ),
-
                   const SizedBox(height: 12),
-
                   Row(
                     children: [
                       Expanded(
@@ -69,7 +68,8 @@ class HomeScreen extends StatelessWidget {
                           title: 'Azkar',
                           subtitle: 'Daily remembrance',
                           imagePath: 'assets/images/feature_azkar.png',
-                          onTap: () => _open(context, const AzkarScreen()),
+                          onTap: () =>
+                              _open(context, const AzkarScreen()),
                           glowColor: const Color(0xFFE0B9FF),
                           order: 2,
                         ),
@@ -80,22 +80,21 @@ class HomeScreen extends StatelessWidget {
                           title: 'Islamic Calendar',
                           subtitle: 'Important dates',
                           imagePath: 'assets/images/feature_calendar.png',
-                          onTap: () => _open(context, const CalendarScreen()),
+                          onTap: () =>
+                              _open(context, const CalendarScreen()),
                           glowColor: const Color(0xFFFFD98A),
                           order: 3,
                         ),
                       ),
                     ],
                   ),
-
                   const SizedBox(height: 22),
-                  _sectionHeading('Your Progress'),
+                  _sectionHeading('Your Progress', 'VIEW ALL  →'),
                   const SizedBox(height: 12),
                   _progressCard(),
                 ],
               ),
             ),
-
             const SizedBox(
               height: 112,
               width: double.infinity,
@@ -114,19 +113,16 @@ class HomeScreen extends StatelessWidget {
         clipBehavior: Clip.none,
         children: [
           const Positioned.fill(child: HomeNightArtwork()),
-
           Positioned(
             top: 8,
             left: 11,
             child: _headerButton(Icons.menu_rounded),
           ),
-
           Positioned(
             top: 8,
             right: 11,
             child: _headerButton(Icons.notifications_none_rounded),
           ),
-
           const Positioned(
             top: 158,
             left: 0,
@@ -164,7 +160,6 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
-
           Positioned(
             left: 18,
             right: 18,
@@ -333,7 +328,8 @@ class HomeScreen extends StatelessWidget {
                   ),
                   const Spacer(),
                   GestureDetector(
-                    onTap: () => _open(context, const PrayerScreen()),
+                    onTap: () =>
+                        _open(context, const PrayerScreen()),
                     child: const Text(
                       'VIEW PRAYER DETAILS  →',
                       style: TextStyle(
@@ -353,7 +349,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _sectionHeading(String title) {
+  Widget _sectionHeading(String title, String action) {
     return Row(
       children: [
         Container(
@@ -374,9 +370,9 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
         const Spacer(),
-        const Text(
-          'VIEW ALL  →',
-          style: TextStyle(
+        Text(
+          action,
+          style: const TextStyle(
             color: purple,
             fontSize: 10,
             fontWeight: FontWeight.w900,
@@ -530,12 +526,14 @@ class _TransparentGlassCardState extends State<_TransparentGlassCard>
 
     _shineController = AnimationController(
       vsync: this,
-      duration: Duration(milliseconds: 2600 + widget.order * 230),
+      duration: const Duration(milliseconds: 2800),
     )..repeat();
 
     _floatController = AnimationController(
       vsync: this,
-      duration: Duration(milliseconds: 3000 + widget.order * 250),
+      duration: Duration(
+        milliseconds: 2600 + widget.order * 180,
+      ),
     )..repeat(reverse: true);
   }
 
@@ -552,102 +550,118 @@ class _TransparentGlassCardState extends State<_TransparentGlassCard>
       animation: _floatController,
       builder: (context, child) {
         return Transform.translate(
-          offset: Offset(0, -.8 + _floatController.value * 1.6),
+          offset: Offset(
+            0,
+            -1 + _floatController.value * 2,
+          ),
           child: child,
         );
       },
       child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
         onTapDown: (_) => setState(() => _pressed = true),
         onTapCancel: () => setState(() => _pressed = false),
         onTapUp: (_) => setState(() => _pressed = false),
         onTap: widget.onTap,
         child: AnimatedScale(
           scale: _pressed ? .965 : 1,
-          duration: const Duration(milliseconds: 160),
-          curve: Curves.easeOutCubic,
+          duration: const Duration(milliseconds: 150),
+          curve: Curves.easeOut,
           child: Container(
             height: 146,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(23),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF76529A).withOpacity(.12),
-                  blurRadius: 19,
+                  color: const Color(0xFF76529A).withOpacity(.13),
+                  blurRadius: 18,
                   spreadRadius: 1,
                   offset: const Offset(0, 8),
                 ),
                 BoxShadow(
-                  color: const Color(0xFFB58AFF).withOpacity(.08),
-                  blurRadius: 8,
-                  offset: const Offset(0, -2),
+                  color: Colors.white.withOpacity(.85),
+                  blurRadius: 5,
+                  offset: const Offset(-2, -2),
                 ),
               ],
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(23),
               child: Stack(
-                clipBehavior: Clip.hardEdge,
                 children: [
                   Positioned.fill(
                     child: BackdropFilter(
                       filter: ImageFilter.blur(
-                        sigmaX: 13,
-                        sigmaY: 13,
+                        sigmaX: 14,
+                        sigmaY: 14,
                       ),
-                      child: DecoratedBox(
+                      child: Container(
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                             colors: [
-                              Colors.white.withOpacity(.48),
-                              const Color(0xFFE8D9FF).withOpacity(.19),
-                              const Color(0xFFF4DDF2).withOpacity(.13),
-                              Colors.white.withOpacity(.38),
+                              Colors.white.withOpacity(.32),
+                              const Color(0xFFE9D9FF).withOpacity(.22),
+                              const Color(0xFFF7DDF0).withOpacity(.13),
+                              Colors.white.withOpacity(.24),
                             ],
                           ),
                         ),
                       ),
                     ),
                   ),
-
                   Positioned(
-                    top: 0,
-                    left: 18,
-                    right: 18,
+                    top: -35,
+                    left: -25,
                     child: Container(
-                      height: 2,
+                      width: 130,
+                      height: 90,
                       decoration: BoxDecoration(
-                        gradient: LinearGradient(
+                        shape: BoxShape.circle,
+                        gradient: RadialGradient(
                           colors: [
-                            Colors.transparent,
-                            Colors.white.withOpacity(.95),
+                            const Color(0xFFDDBBFF).withOpacity(.25),
+                            const Color(0xFFFFD9F2).withOpacity(.10),
                             Colors.transparent,
                           ],
                         ),
                       ),
                     ),
                   ),
-
                   Positioned(
-                    top: -46,
-                    right: -38,
+                    top: 0,
+                    left: 16,
+                    right: 16,
                     child: Container(
-                      width: 145,
-                      height: 145,
+                      height: 2,
                       decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: const Color(0xFFB58AFF).withOpacity(.12),
-                          width: 13,
+                        gradient: LinearGradient(
+                          colors: [
+                            Colors.transparent,
+                            Colors.white.withOpacity(.90),
+                            Colors.transparent,
+                          ],
                         ),
                       ),
                     ),
                   ),
-
+                  Positioned(
+                    top: 28,
+                    right: -38,
+                    child: Container(
+                      width: 120,
+                      height: 120,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: Colors.white.withOpacity(.19),
+                          width: 9,
+                        ),
+                      ),
+                    ),
+                  ),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(8, 7, 8, 8),
+                    padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
                     child: Column(
                       children: [
                         Expanded(
@@ -656,7 +670,6 @@ class _TransparentGlassCardState extends State<_TransparentGlassCard>
                               imagePath: widget.imagePath,
                               glowColor: widget.glowColor,
                               controller: _shineController,
-                              order: widget.order,
                             ),
                           ),
                         ),
@@ -693,29 +706,28 @@ class _TransparentGlassCardState extends State<_TransparentGlassCard>
                       ],
                     ),
                   ),
-
                   Positioned.fill(
                     child: IgnorePointer(
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(24),
+                          borderRadius: BorderRadius.circular(23),
                           border: Border.all(
                             color: Colors.white.withOpacity(.92),
-                            width: 1.25,
+                            width: 1.3,
                           ),
                         ),
                       ),
                     ),
                   ),
-
                   Positioned.fill(
                     child: IgnorePointer(
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(24),
+                          borderRadius: BorderRadius.circular(23),
                           border: Border.all(
-                            color: const Color(0xFF9E78C9).withOpacity(.20),
-                            width: 1.5,
+                            color: const Color(0xFFB78CEB)
+                                .withOpacity(.25),
+                            width: 2,
                           ),
                         ),
                       ),
@@ -732,7 +744,7 @@ class _TransparentGlassCardState extends State<_TransparentGlassCard>
 }
 
 // --------------------------------------------------
-// ICON IMAGE: INDIVIDUAL GLOW + MOVING SHINE
+// ICON SHINE: MASKED TO THE ACTUAL IMAGE SHAPE
 // --------------------------------------------------
 
 class _IconShine extends StatelessWidget {
@@ -740,104 +752,96 @@ class _IconShine extends StatelessWidget {
     required this.imagePath,
     required this.glowColor,
     required this.controller,
-    required this.order,
   });
 
   final String imagePath;
   final Color glowColor;
   final AnimationController controller;
-  final int order;
 
   @override
   Widget build(BuildContext context) {
-    final double imageWidth = order == 1
-        ? 82
-        : order == 3
-            ? 82
-            : 90;
-
     return SizedBox(
-      width: 98,
-      height: 70,
-      child: AnimatedBuilder(
-        animation: controller,
-        builder: (context, child) {
-          final pulse = .35 + (controller.value * .25);
-          final sweep = (controller.value + order * .19) % 1.0;
+      width: 108,
+      height: 78,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          // Soft static glow behind the icon.
+          Container(
+            width: 82,
+            height: 65,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: glowColor.withOpacity(.25),
+                  blurRadius: 17,
+                  spreadRadius: 1,
+                ),
+              ],
+            ),
+          ),
 
-          return Stack(
-            alignment: Alignment.center,
-            children: [
-              Container(
-                width: 76,
-                height: 58,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      glowColor.withOpacity(.16 + pulse * .22),
-                      glowColor.withOpacity(.07),
-                      Colors.transparent,
-                    ],
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: glowColor.withOpacity(.17 + pulse * .13),
-                      blurRadius: 17,
-                      spreadRadius: 1,
+          // Original icon image.
+          Image.asset(
+            imagePath,
+            width: 104,
+            height: 76,
+            fit: BoxFit.contain,
+            filterQuality: FilterQuality.high,
+            errorBuilder: (context, error, stackTrace) {
+              return const Icon(
+                Icons.image_not_supported_outlined,
+                color: Color(0xFF7E3BED),
+                size: 32,
+              );
+            },
+          ),
+
+          // Moving shine is now masked by the image alpha.
+          // It can only appear on the actual visible icon pixels.
+          Positioned.fill(
+            child: IgnorePointer(
+              child: AnimatedBuilder(
+                animation: controller,
+                builder: (context, child) {
+                  return ShaderMask(
+                    blendMode: BlendMode.srcIn,
+                    shaderCallback: (bounds) {
+                      final shift = -1.8 + controller.value * 3.6;
+
+                      return LinearGradient(
+                        begin: Alignment(shift - .45, -0.35),
+                        end: Alignment(shift + .45, 0.35),
+                        colors: [
+                          Colors.transparent,
+                          Colors.white.withOpacity(.04),
+                          Colors.white.withOpacity(.82),
+                          Colors.white.withOpacity(.08),
+                          Colors.transparent,
+                        ],
+                        stops: const [
+                          0.0,
+                          0.32,
+                          0.50,
+                          0.68,
+                          1.0,
+                        ],
+                      ).createShader(bounds);
+                    },
+                    child: Image.asset(
+                      imagePath,
+                      width: 104,
+                      height: 76,
+                      fit: BoxFit.contain,
+                      filterQuality: FilterQuality.high,
                     ),
-                  ],
-                ),
+                  );
+                },
               ),
-
-              ClipRect(
-                child: Image.asset(
-                  imagePath,
-                  width: imageWidth,
-                  height: 66,
-                  fit: BoxFit.contain,
-                  alignment: Alignment.center,
-                  filterQuality: FilterQuality.high,
-                  errorBuilder: (context, error, stackTrace) {
-                    return const Icon(
-                      Icons.image_not_supported_outlined,
-                      color: Color(0xFF7E3BED),
-                      size: 30,
-                    );
-                  },
-                ),
-              ),
-
-              Positioned.fill(
-                child: IgnorePointer(
-                  child: ClipRect(
-                    child: Align(
-                      alignment: Alignment(-1.35 + sweep * 2.7, 0),
-                      child: Transform.rotate(
-                        angle: -.30,
-                        child: Container(
-                          width: 13,
-                          height: 61,
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [
-                                Colors.transparent,
-                                Colors.white.withOpacity(.05),
-                                Colors.white.withOpacity(.78),
-                                Colors.white.withOpacity(.08),
-                                Colors.transparent,
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          );
-        },
+            ),
+          ),
+        ],
       ),
     );
   }
