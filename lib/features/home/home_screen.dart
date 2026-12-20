@@ -102,23 +102,23 @@ class HomeScreen extends StatelessWidget {
 
   Widget _header() {
     return SizedBox(
-      height: 352,
+      height: 370,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
           const Positioned.fill(child: HomeNightArtwork()),
           Positioned(
-            top: 7,
+            top: 8,
             left: 11,
             child: _headerButton(Icons.menu_rounded),
           ),
           Positioned(
-            top: 7,
+            top: 8,
             right: 11,
             child: _headerButton(Icons.notifications_none_rounded),
           ),
           const Positioned(
-            top: 77,
+            top: 158,
             left: 0,
             right: 0,
             child: Column(
@@ -132,6 +132,7 @@ class HomeScreen extends StatelessWidget {
                     letterSpacing: 3.2,
                     shadows: [
                       Shadow(color: Color(0xFFB66BFF), blurRadius: 22),
+                      Shadow(color: Color(0xFFFFD98D), blurRadius: 10),
                     ],
                   ),
                 ),
@@ -142,6 +143,7 @@ class HomeScreen extends StatelessWidget {
                     color: Color(0xFFE9DDFB),
                     fontSize: 12,
                     letterSpacing: 1.5,
+                    shadows: [Shadow(color: Colors.black, blurRadius: 8)],
                   ),
                 ),
               ],
@@ -157,7 +159,10 @@ class HomeScreen extends StatelessWidget {
               curve: Curves.easeOutBack,
               builder: (context, value, child) => Transform.translate(
                 offset: Offset(0, (1 - value) * 24),
-                child: Opacity(opacity: value.clamp(0.0, 1.0).toDouble(), child: child),
+                child: Opacity(
+                  opacity: value.clamp(0.0, 1.0).toDouble(),
+                  child: child,
+                ),
               ),
               child: Container(
                 height: 78,
@@ -209,8 +214,11 @@ class HomeScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    Icon(Icons.chevron_right_rounded,
-                        color: Color(0xFF453650), size: 27),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: Color(0xFF453650),
+                      size: 27,
+                    ),
                   ],
                 ),
               ),
