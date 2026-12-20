@@ -16,7 +16,7 @@ class _HomeNightArtworkState extends State<HomeNightArtwork>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 9),
+      duration: const Duration(seconds: 12),
     )..repeat(reverse: true);
   }
 
@@ -32,16 +32,19 @@ class _HomeNightArtworkState extends State<HomeNightArtwork>
       child: AnimatedBuilder(
         animation: _controller,
         builder: (context, child) {
-          final scale = 1.02 + (_controller.value * .035);
+          final scale = 1.015 + (_controller.value * .025);
+          final glow = .08 + (_controller.value * .08);
           return Stack(
             fit: StackFit.expand,
             children: [
               Transform.scale(
                 scale: scale,
                 child: Image.asset(
-                  'assets/images/mosque_night.jpg',
+                  'assets/images/header_mihrab.jpg',
                   fit: BoxFit.cover,
                   alignment: Alignment.topCenter,
+                  errorBuilder: (context, error, stackTrace) =>
+                      const ColoredBox(color: Color(0xFF080612)),
                 ),
               ),
               DecoratedBox(
@@ -50,21 +53,21 @@ class _HomeNightArtworkState extends State<HomeNightArtwork>
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      const Color(0xFF080612).withOpacity(.18),
+                      Colors.black.withOpacity(.12),
                       Colors.transparent,
-                      const Color(0xFF090711).withOpacity(.88),
+                      const Color(0xFF080612).withOpacity(.18),
                     ],
-                    stops: const [0, .55, 1],
+                    stops: const [0, .62, 1],
                   ),
                 ),
               ),
               Positioned(
-                top: 0,
+                top: 110,
                 left: 0,
                 right: 0,
                 height: 150,
                 child: Opacity(
-                  opacity: .10 + (_controller.value * .10),
+                  opacity: glow,
                   child: const DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: RadialGradient(
