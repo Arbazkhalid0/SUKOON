@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 import 'home_artwork.dart';
@@ -102,7 +103,7 @@ class HomeScreen extends StatelessWidget {
 
   Widget _header() {
     return SizedBox(
-      height: 370,
+      height: 344,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
@@ -254,7 +255,11 @@ class HomeScreen extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(25),
           gradient: const LinearGradient(
-            colors: [Color(0xFF963FF0), Color(0xFF6B22C5), Color(0xFF35105F)],
+            colors: [
+              Color(0xFF963FF0),
+              Color(0xFF6B22C5),
+              Color(0xFF35105F),
+            ],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -407,35 +412,36 @@ class HomeScreen extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(22),
           child: Ink(
-            height: 140,
+            height: 146,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  Color(0xFFF0E5FF),
-                  Color(0xFFD7B9FF),
-                  Color(0xFF8D4BD0),
-                  Color(0xFF54218D),
+                  Color(0xFFE9D9FF),
+                  Color(0xFFC69AF3),
+                  Color(0xFF9360D0),
+                  Color(0xFF62319B),
                 ],
-                stops: [0.0, .30, .68, 1.0],
+                stops: [0.0, .32, .70, 1.0],
               ),
               borderRadius: BorderRadius.circular(22),
               border: Border.all(
-                color: const Color(0xFFFFF5FF).withOpacity(.88),
-                width: 1.2,
+                color: const Color(0xFFFFF9FF).withOpacity(.92),
+                width: 1.35,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: tint.withOpacity(.22),
-                  blurRadius: 20,
+                  color: tint.withOpacity(.25),
+                  blurRadius: 22,
                   spreadRadius: -2,
                   offset: const Offset(0, 8),
                 ),
                 BoxShadow(
-                  color: const Color(0xFF6D35A5).withOpacity(.10),
-                  blurRadius: 8,
-                  offset: const Offset(0, 3),
+                  color: const Color(0xFFB98BEE).withOpacity(.20),
+                  blurRadius: 12,
+                  spreadRadius: -3,
+                  offset: const Offset(0, 2),
                 ),
               ],
             ),
@@ -473,8 +479,8 @@ class HomeScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: Colors.white.withOpacity(.16),
-                          width: 9,
+                          color: Colors.white.withOpacity(.19),
+                          width: 8,
                         ),
                       ),
                     ),
@@ -499,7 +505,7 @@ class HomeScreen extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 14,
+                            fontSize: 14.5,
                             fontWeight: FontWeight.w900,
                             height: 1.1,
                             letterSpacing: .1,
@@ -519,8 +525,8 @@ class HomeScreen extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            color: Colors.white.withOpacity(.88),
-                            fontSize: 10,
+                            color: Colors.white.withOpacity(.94),
+                            fontSize: 10.5,
                             fontWeight: FontWeight.w600,
                             height: 1.1,
                             shadows: const [
@@ -659,7 +665,7 @@ class _ShiningFeatureImageState extends State<_ShiningFeatureImage>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 2600),
+      duration: const Duration(milliseconds: 3200),
     )..repeat();
   }
 
@@ -672,66 +678,82 @@ class _ShiningFeatureImageState extends State<_ShiningFeatureImage>
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 112,
-      height: 91,
+      width: 128,
+      height: 102,
       child: Stack(
         alignment: Alignment.center,
         children: [
           Container(
-            width: 94,
-            height: 76,
+            width: 108,
+            height: 88,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: widget.tint.withOpacity(.26),
-                  blurRadius: 24,
-                  spreadRadius: 2,
+                  color: widget.tint.withOpacity(.30),
+                  blurRadius: 26,
+                  spreadRadius: 3,
                 ),
                 BoxShadow(
-                  color: Colors.white.withOpacity(.24),
-                  blurRadius: 18,
+                  color: Colors.white.withOpacity(.28),
+                  blurRadius: 20,
                   spreadRadius: -2,
                 ),
               ],
             ),
           ),
-          AnimatedBuilder(
-            animation: _controller,
-            builder: (context, child) {
-              final shift = -1.7 + (_controller.value * 3.4);
-              return ShaderMask(
-                blendMode: BlendMode.srcATop,
-                shaderCallback: (bounds) {
-                  return LinearGradient(
-                    begin: Alignment(shift, -1),
-                    end: Alignment(shift + .75, 1),
-                    colors: [
-                      Colors.white.withOpacity(0),
-                      Colors.white.withOpacity(.08),
-                      Colors.white.withOpacity(.72),
-                      Colors.white.withOpacity(.08),
-                      Colors.white.withOpacity(0),
-                    ],
-                    stops: const [0, .36, .50, .64, 1],
-                  ).createShader(bounds);
-                },
-                child: child,
-              );
-            },
-            child: Image.asset(
-              widget.imagePath,
-              width: 108,
-              height: 88,
-              fit: BoxFit.contain,
-              filterQuality: FilterQuality.high,
-              errorBuilder: (context, error, stackTrace) {
-                return const Icon(
-                  Icons.image_not_supported_outlined,
-                  color: Color(0xFFC6FF34),
-                  size: 34,
-                );
-              },
+          ClipRect(
+            child: SizedBox(
+              width: 126,
+              height: 100,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Image.asset(
+                    widget.imagePath,
+                    width: 124,
+                    height: 98,
+                    fit: BoxFit.contain,
+                    filterQuality: FilterQuality.high,
+                    errorBuilder: (context, error, stackTrace) {
+                      return const Icon(
+                        Icons.image_not_supported_outlined,
+                        color: Color(0xFFC6FF34),
+                        size: 34,
+                      );
+                    },
+                  ),
+                  AnimatedBuilder(
+                    animation: _controller,
+                    builder: (context, child) {
+                      final progress = _controller.value;
+                      return Positioned(
+                        left: -34 + (progress * 160),
+                        top: 0,
+                        bottom: 0,
+                        width: 34,
+                        child: Transform.rotate(
+                          angle: -.28,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: [
+                                  Colors.white.withOpacity(0),
+                                  Colors.white.withOpacity(.05),
+                                  Colors.white.withOpacity(.48),
+                                  Colors.white.withOpacity(.05),
+                                  Colors.white.withOpacity(0),
+                                ],
+                                stops: const [0, .25, .5, .75, 1],
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
         ],
