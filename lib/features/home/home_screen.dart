@@ -395,85 +395,86 @@ class HomeScreen extends StatelessWidget {
   ) {
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
-      duration: Duration(milliseconds: 500 + (order * 110)),
+      duration: Duration(milliseconds: 550 + (order * 110)),
       curve: Curves.easeOutCubic,
       builder: (context, value, child) => Transform.translate(
-        offset: Offset(0, (1 - value) * 14),
+        offset: Offset(0, (1 - value) * 13),
         child: Opacity(opacity: value, child: child),
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(22),
           child: Ink(
-            height: 132,
+            height: 140,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  Color(0xFF32105D),
-                  Color(0xFF1B0B32),
-                  Color(0xFF10091F),
+                  Color(0xFFF0E5FF),
+                  Color(0xFFD7B9FF),
+                  Color(0xFF8D4BD0),
+                  Color(0xFF54218D),
                 ],
-                stops: [0.0, .56, 1.0],
+                stops: [0.0, .30, .68, 1.0],
               ),
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(22),
               border: Border.all(
-                color: const Color(0xFF9860D1).withOpacity(.52),
-                width: 1,
+                color: const Color(0xFFFFF5FF).withOpacity(.88),
+                width: 1.2,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: tint.withOpacity(.19),
-                  blurRadius: 18,
-                  spreadRadius: -3,
-                  offset: const Offset(0, 7),
+                  color: tint.withOpacity(.22),
+                  blurRadius: 20,
+                  spreadRadius: -2,
+                  offset: const Offset(0, 8),
                 ),
                 BoxShadow(
-                  color: Colors.black.withOpacity(.16),
+                  color: const Color(0xFF6D35A5).withOpacity(.10),
                   blurRadius: 8,
-                  offset: const Offset(0, 4),
+                  offset: const Offset(0, 3),
                 ),
               ],
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(19),
+              borderRadius: BorderRadius.circular(21),
               child: Stack(
                 children: [
-                  // Soft decorative light in the upper corner.
                   Positioned(
-                    top: -42,
-                    right: -34,
-                    child: Container(
-                      width: 118,
-                      height: 118,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: RadialGradient(
-                          colors: [
-                            tint.withOpacity(.35),
-                            tint.withOpacity(.08),
-                            Colors.transparent,
-                          ],
+                    top: -34,
+                    left: 0,
+                    right: 0,
+                    child: Center(
+                      child: Container(
+                        width: 150,
+                        height: 120,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: RadialGradient(
+                            colors: [
+                              Colors.white.withOpacity(.72),
+                              const Color(0xFFEBD9FF).withOpacity(.36),
+                              Colors.transparent,
+                            ],
+                          ),
                         ),
                       ),
                     ),
                   ),
-                  // Fine decorative ring gives the card depth without competing
-                  // with the actual artwork.
                   Positioned(
-                    right: -24,
-                    bottom: -42,
+                    right: -35,
+                    top: 38,
                     child: Container(
                       width: 112,
                       height: 112,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: Colors.white.withOpacity(.055),
-                          width: 10,
+                          color: Colors.white.withOpacity(.16),
+                          width: 9,
                         ),
                       ),
                     ),
@@ -484,38 +485,11 @@ class HomeScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Expanded(
-                          child: Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              Container(
-                                width: 82,
-                                height: 72,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  gradient: RadialGradient(
-                                    colors: [
-                                      tint.withOpacity(.28),
-                                      tint.withOpacity(.09),
-                                      Colors.transparent,
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              Image.asset(
-                                imagePath,
-                                width: 91,
-                                height: 78,
-                                fit: BoxFit.contain,
-                                filterQuality: FilterQuality.high,
-                                errorBuilder: (context, error, stackTrace) {
-                                  return Icon(
-                                    Icons.image_not_supported_outlined,
-                                    color: const Color(0xFFC6FF34),
-                                    size: 32,
-                                  );
-                                },
-                              ),
-                            ],
+                          child: Center(
+                            child: _ShiningFeatureImage(
+                              imagePath: imagePath,
+                              tint: tint,
+                            ),
                           ),
                         ),
                         Text(
@@ -525,10 +499,17 @@ class HomeScreen extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w800,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w900,
                             height: 1.1,
                             letterSpacing: .1,
+                            shadows: [
+                              Shadow(
+                                color: Color(0x77320C58),
+                                blurRadius: 7,
+                                offset: Offset(0, 1),
+                              ),
+                            ],
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -538,34 +519,34 @@ class HomeScreen extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            color: Colors.white.withOpacity(.68),
+                            color: Colors.white.withOpacity(.88),
                             fontSize: 10,
-                            fontWeight: FontWeight.w500,
+                            fontWeight: FontWeight.w600,
                             height: 1.1,
+                            shadows: const [
+                              Shadow(
+                                color: Color(0x66320C58),
+                                blurRadius: 5,
+                              ),
+                            ],
                           ),
                         ),
                       ],
                     ),
                   ),
                   Positioned(
-                    right: 9,
-                    bottom: 8,
+                    right: 10,
+                    bottom: 10,
                     child: Icon(
                       Icons.auto_awesome_rounded,
-                      size: 11,
-                      color: const Color(0xFFC6FF34).withOpacity(.88),
-                    ),
-                  ),
-                  Positioned(
-                    left: 0,
-                    top: 18,
-                    bottom: 18,
-                    child: Container(
-                      width: 2,
-                      decoration: BoxDecoration(
-                        color: tint.withOpacity(.72),
-                        borderRadius: BorderRadius.circular(4),
-                      ),
+                      size: 13,
+                      color: const Color(0xFFFFFFA8).withOpacity(.98),
+                      shadows: [
+                        Shadow(
+                          color: const Color(0xFFFFF1A8).withOpacity(.8),
+                          blurRadius: 10,
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -653,5 +634,108 @@ class HomeScreen extends StatelessWidget {
 
   void _open(BuildContext context, Widget page) {
     Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+  }
+}
+
+class _ShiningFeatureImage extends StatefulWidget {
+  const _ShiningFeatureImage({
+    required this.imagePath,
+    required this.tint,
+  });
+
+  final String imagePath;
+  final Color tint;
+
+  @override
+  State<_ShiningFeatureImage> createState() => _ShiningFeatureImageState();
+}
+
+class _ShiningFeatureImageState extends State<_ShiningFeatureImage>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2600),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 112,
+      height: 91,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            width: 94,
+            height: 76,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: widget.tint.withOpacity(.26),
+                  blurRadius: 24,
+                  spreadRadius: 2,
+                ),
+                BoxShadow(
+                  color: Colors.white.withOpacity(.24),
+                  blurRadius: 18,
+                  spreadRadius: -2,
+                ),
+              ],
+            ),
+          ),
+          AnimatedBuilder(
+            animation: _controller,
+            builder: (context, child) {
+              final shift = -1.7 + (_controller.value * 3.4);
+              return ShaderMask(
+                blendMode: BlendMode.srcATop,
+                shaderCallback: (bounds) {
+                  return LinearGradient(
+                    begin: Alignment(shift, -1),
+                    end: Alignment(shift + .75, 1),
+                    colors: [
+                      Colors.white.withOpacity(0),
+                      Colors.white.withOpacity(.08),
+                      Colors.white.withOpacity(.72),
+                      Colors.white.withOpacity(.08),
+                      Colors.white.withOpacity(0),
+                    ],
+                    stops: const [0, .36, .50, .64, 1],
+                  ).createShader(bounds);
+                },
+                child: child,
+              );
+            },
+            child: Image.asset(
+              widget.imagePath,
+              width: 108,
+              height: 88,
+              fit: BoxFit.contain,
+              filterQuality: FilterQuality.high,
+              errorBuilder: (context, error, stackTrace) {
+                return const Icon(
+                  Icons.image_not_supported_outlined,
+                  color: Color(0xFFC6FF34),
+                  size: 34,
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
