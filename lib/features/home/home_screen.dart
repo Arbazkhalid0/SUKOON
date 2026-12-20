@@ -31,7 +31,6 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   _prayerCard(context),
                   const SizedBox(height: 23),
-
                   _sectionHeading('Explore SUKOON', 'VIEW ALL  →'),
                   const SizedBox(height: 12),
 
@@ -42,10 +41,7 @@ class HomeScreen extends StatelessWidget {
                           title: 'Namaz Tracker',
                           subtitle: 'Stay connected',
                           imagePath: 'assets/images/feature_namaz.png',
-                          onTap: () => _open(
-                            context,
-                            const PrayerScreen(),
-                          ),
+                          onTap: () => _open(context, const PrayerScreen()),
                           glowColor: const Color(0xFFC6FF34),
                           order: 0,
                         ),
@@ -56,10 +52,7 @@ class HomeScreen extends StatelessWidget {
                           title: 'Tasbeeh',
                           subtitle: 'Remember Allah',
                           imagePath: 'assets/images/feature_tasbeeh.png',
-                          onTap: () => _open(
-                            context,
-                            const TasbeehScreen(),
-                          ),
+                          onTap: () => _open(context, const TasbeehScreen()),
                           glowColor: const Color(0xFFB68AFF),
                           order: 1,
                         ),
@@ -76,10 +69,7 @@ class HomeScreen extends StatelessWidget {
                           title: 'Azkar',
                           subtitle: 'Daily remembrance',
                           imagePath: 'assets/images/feature_azkar.png',
-                          onTap: () => _open(
-                            context,
-                            const AzkarScreen(),
-                          ),
+                          onTap: () => _open(context, const AzkarScreen()),
                           glowColor: const Color(0xFFE0B9FF),
                           order: 2,
                         ),
@@ -90,10 +80,7 @@ class HomeScreen extends StatelessWidget {
                           title: 'Islamic Calendar',
                           subtitle: 'Important dates',
                           imagePath: 'assets/images/feature_calendar.png',
-                          onTap: () => _open(
-                            context,
-                            const CalendarScreen(),
-                          ),
+                          onTap: () => _open(context, const CalendarScreen()),
                           glowColor: const Color(0xFFFFD98A),
                           order: 3,
                         ),
@@ -126,9 +113,7 @@ class HomeScreen extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          const Positioned.fill(
-            child: HomeNightArtwork(),
-          ),
+          const Positioned.fill(child: HomeNightArtwork()),
 
           Positioned(
             top: 8,
@@ -139,9 +124,7 @@ class HomeScreen extends StatelessWidget {
           Positioned(
             top: 8,
             right: 11,
-            child: _headerButton(
-              Icons.notifications_none_rounded,
-            ),
+            child: _headerButton(Icons.notifications_none_rounded),
           ),
 
           const Positioned(
@@ -352,10 +335,7 @@ class HomeScreen extends StatelessWidget {
                   ),
                   const Spacer(),
                   GestureDetector(
-                    onTap: () => _open(
-                      context,
-                      const PrayerScreen(),
-                    ),
+                    onTap: () => _open(context, const PrayerScreen()),
                     child: const Text(
                       'VIEW PRAYER DETAILS  →',
                       style: TextStyle(
@@ -429,10 +409,7 @@ class HomeScreen extends StatelessWidget {
   Widget _progressCard() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(
-        horizontal: 15,
-        vertical: 16,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 16),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(23),
@@ -516,9 +493,9 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-// ------------------------------------------------------
-// TRANSPARENT 3D GLASS FEATURE BUTTON
-// ------------------------------------------------------
+// --------------------------------------------------
+// TRANSPARENT GLASS FEATURE CARD
+// --------------------------------------------------
 
 class _TransparentGlassCard extends StatefulWidget {
   const _TransparentGlassCard({
@@ -600,8 +577,6 @@ class _TransparentGlassCardState
             height: 146,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(23),
-
-              // Very soft 3D shadow, not a purple filled card.
               boxShadow: [
                 BoxShadow(
                   color: const Color(0xFF76529A).withOpacity(.13),
@@ -620,12 +595,12 @@ class _TransparentGlassCardState
               borderRadius: BorderRadius.circular(23),
               child: Stack(
                 children: [
-                  // Actual transparent glass.
+                  // Transparent glass with a very light purple-pink tint.
                   Positioned.fill(
                     child: BackdropFilter(
                       filter: ImageFilter.blur(
-                        sigmaX: 12,
-                        sigmaY: 12,
+                        sigmaX: 14,
+                        sigmaY: 14,
                       ),
                       child: Container(
                         decoration: BoxDecoration(
@@ -633,9 +608,10 @@ class _TransparentGlassCardState
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                             colors: [
-                              Colors.white.withOpacity(.34),
-                              Colors.white.withOpacity(.17),
-                              const Color(0xFFECE3F8).withOpacity(.20),
+                              Colors.white.withOpacity(.32),
+                              const Color(0xFFE9D9FF).withOpacity(.22),
+                              const Color(0xFFF7DDF0).withOpacity(.13),
+                              Colors.white.withOpacity(.24),
                             ],
                           ),
                         ),
@@ -643,18 +619,19 @@ class _TransparentGlassCardState
                     ),
                   ),
 
-                  // Soft light reflection at the top.
+                  // Gentle pink-purple ambient light.
                   Positioned(
-                    top: 0,
-                    left: 15,
-                    right: 15,
+                    top: -35,
+                    left: -25,
                     child: Container(
-                      height: 2,
+                      width: 130,
+                      height: 90,
                       decoration: BoxDecoration(
-                        gradient: LinearGradient(
+                        shape: BoxShape.circle,
+                        gradient: RadialGradient(
                           colors: [
-                            Colors.transparent,
-                            Colors.white.withOpacity(.95),
+                            const Color(0xFFDDBBFF).withOpacity(.25),
+                            const Color(0xFFFFD9F2).withOpacity(.10),
                             Colors.transparent,
                           ],
                         ),
@@ -662,30 +639,46 @@ class _TransparentGlassCardState
                     ),
                   ),
 
-                  // Very subtle glass reflection.
+                  // Subtle glass reflection - static, no moving shine.
                   Positioned(
-                    top: -45,
+                    top: 0,
+                    left: 16,
+                    right: 16,
+                    child: Container(
+                      height: 2,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            Colors.transparent,
+                            Colors.white.withOpacity(.90),
+                            Colors.transparent,
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  // Static curved glass reflection.
+                  Positioned(
+                    top: 28,
                     right: -38,
                     child: Container(
-                      width: 125,
-                      height: 125,
+                      width: 120,
+                      height: 120,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: Colors.white.withOpacity(.28),
+                          color: Colors.white.withOpacity(.19),
                           width: 9,
                         ),
                       ),
                     ),
                   ),
 
-                  // Icon and text.
+                  // Image and text stay inside their own card.
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      9, 7, 9, 9,
-                    ),
+                    padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Expanded(
                           child: Center(
@@ -696,6 +689,7 @@ class _TransparentGlassCardState
                             ),
                           ),
                         ),
+                        const SizedBox(height: 2),
                         Text(
                           widget.title,
                           maxLines: 1,
@@ -729,30 +723,30 @@ class _TransparentGlassCardState
                     ),
                   ),
 
-                  // Fine transparent glass border.
+                  // Glass border.
                   Positioned.fill(
                     child: IgnorePointer(
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(23),
                           border: Border.all(
-                            color: Colors.white.withOpacity(.88),
-                            width: 1.25,
+                            color: Colors.white.withOpacity(.92),
+                            width: 1.3,
                           ),
                         ),
                       ),
                     ),
                   ),
 
-                  // Soft purple edge glow.
+                  // Delicate purple-pink edge.
                   Positioned.fill(
                     child: IgnorePointer(
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(23),
                           border: Border.all(
-                            color: const Color(0xFF9B6DCE)
-                                .withOpacity(.23),
+                            color: const Color(0xFFB78CEB)
+                                .withOpacity(.25),
                             width: 2,
                           ),
                         ),
@@ -769,9 +763,9 @@ class _TransparentGlassCardState
   }
 }
 
-// ------------------------------------------------------
-// SHINING IMAGE - LIGHT PASSES OVER THE ICON ONLY
-// ------------------------------------------------------
+// --------------------------------------------------
+// SMALLER IMAGE + SHINE ONLY ON THE IMAGE
+// --------------------------------------------------
 
 class _IconShine extends StatelessWidget {
   const _IconShine({
@@ -787,66 +781,69 @@ class _IconShine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 128,
-      height: 98,
+      width: 108,
+      height: 78,
       child: Stack(
         alignment: Alignment.center,
         children: [
-          // Glow behind the icon.
+          // Soft glow behind image.
           Container(
-            width: 95,
-            height: 75,
+            width: 82,
+            height: 65,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: glowColor.withOpacity(.28),
-                  blurRadius: 22,
+                  color: glowColor.withOpacity(.25),
+                  blurRadius: 17,
                   spreadRadius: 1,
                 ),
               ],
             ),
           ),
 
-          Image.asset(
-            imagePath,
-            width: 124,
-            height: 96,
-            fit: BoxFit.contain,
-            filterQuality: FilterQuality.high,
-            errorBuilder: (context, error, stackTrace) {
-              return const Icon(
-                Icons.image_not_supported_outlined,
-                color: Color(0xFF7E3BED),
-                size: 34,
-              );
-            },
+          // Image is smaller and clipped to its own area.
+          ClipRect(
+            child: Image.asset(
+              imagePath,
+              width: 104,
+              height: 76,
+              fit: BoxFit.contain,
+              filterQuality: FilterQuality.high,
+              errorBuilder: (context, error, stackTrace) {
+                return const Icon(
+                  Icons.image_not_supported_outlined,
+                  color: Color(0xFF7E3BED),
+                  size: 32,
+                );
+              },
+            ),
           ),
 
-          // Moving shine is limited to the icon area.
+          // Shine is clipped to the icon area only.
           Positioned.fill(
             child: IgnorePointer(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(28),
+              child: ClipRect(
                 child: AnimatedBuilder(
                   animation: controller,
                   builder: (context, child) {
-                    return FractionalTranslation(
-                      translation: Offset(
+                    return Align(
+                      alignment: Alignment(
                         -1.5 + controller.value * 3,
                         0,
                       ),
                       child: Transform.rotate(
                         angle: -.32,
                         child: Container(
-                          width: 24,
+                          width: 17,
+                          height: 76,
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               colors: [
                                 Colors.transparent,
-                                Colors.white.withOpacity(.02),
-                                Colors.white.withOpacity(.68),
-                                Colors.white.withOpacity(.08),
+                                Colors.white.withOpacity(.04),
+                                Colors.white.withOpacity(.72),
+                                Colors.white.withOpacity(.06),
                                 Colors.transparent,
                               ],
                             ),
